@@ -6,6 +6,7 @@ import java.util.List;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -33,7 +34,7 @@ public class UmaSoulUtils {
         return Component.translatable(Util.makeDescriptionId("umadata", name));
     }
 
-    public static ItemStack initUmaSoul(ItemStack stack, ResourceLocation name, UmaData data) {
+    public static ItemStack initUmaSoul(ItemStack stack, ResourceLocation name, UmaData data, HolderLookup.Provider provider) {
         ItemStack result = stack.copy();
         result.set(DataComponentsTypeRegistry.DATA_LOCATION, new DataLocation(name));
         GachaRanking ranking = data.ranking();
@@ -46,7 +47,7 @@ public class UmaSoulUtils {
         		));
         result.set(DataComponentsTypeRegistry.UMADATA_EXTRA_STATUS, 
         		new UmaDataExtraStatus(data.property()[4] * 200, 0, 
-				ResultRankingUtils.generateRanking(result), Motivations.NORMAL));
+				ResultRankingUtils.generateRanking(result, provider), Motivations.NORMAL));
         result.set(DataComponents.RARITY, 
         		ranking == GachaRanking.SSR ? Rarity.EPIC : ranking == GachaRanking.SR ? Rarity.UNCOMMON : Rarity.COMMON
         		);

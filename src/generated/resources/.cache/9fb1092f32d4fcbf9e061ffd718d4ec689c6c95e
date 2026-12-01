@@ -1,4 +1,4 @@
-// 1.21.1	2026-03-14T12:21:51.0666356	Recipes
+// 1.21.1	2026-12-01T17:54:46.8718444	Recipes
 c784ae52f6dc21c7aa839ff594140619bde2095a data/umapyoi/advancement/recipes/combat/summer_uniform.json
 ab021c19f27e14b05f43eafa04f6fb79b1bf49e9 data/umapyoi/advancement/recipes/combat/swimsuit.json
 7d0efe273a4f606086073c09c3031a8f9a7687d8 data/umapyoi/advancement/recipes/combat/trainning_suit.json
@@ -28,25 +28,30 @@ a490fcd2b3bf7b9f39875061a2cd72dd6531f1d3 data/umapyoi/advancement/recipes/food/s
 4594a7ad26377ad76535eae4a23f8d77f96f22dd data/umapyoi/advancement/recipes/food/sweet_cupcake.json
 cf3736128cc0cc8c62f4bb431a42b3a7472d304d data/umapyoi/advancement/recipes/misc/blank_ticket.json
 ea0d4e82017397f605dacfc2106286d23af569c1 data/umapyoi/advancement/recipes/misc/card_ticket.json
+0eb6c3696cce55059e109bebbd01e8fbfa843024 data/umapyoi/advancement/recipes/misc/common_costume.json
 e808579693f7c6577ae2b51349041f3f7275a67f data/umapyoi/advancement/recipes/misc/jewel.json
+9c0c814ae31d63d894307210a23d7c66b1e62874 data/umapyoi/advancement/recipes/misc/kindergarten_uniform.json
 a5dfd5d97577a6c00b3491ec338d19d746a9780e data/umapyoi/advancement/recipes/misc/sr_card_ticket.json
 9d7c211e58c157e6e4e2c122abcc20bd543cb5d7 data/umapyoi/advancement/recipes/misc/sr_uma_ticket.json
 11f5e40b71969d9f3e356c9cef864d1a7171dd98 data/umapyoi/advancement/recipes/misc/ssr_card_ticket.json
 2e5189850018a57f586b281019eed3520460f852 data/umapyoi/advancement/recipes/misc/ssr_uma_ticket.json
+85a5aa530b3f32d2d9fd9503a1d30301ffc779b1 data/umapyoi/advancement/recipes/misc/starting_future.json
 2c04908522a4ff38c8091a99761631586fc59162 data/umapyoi/advancement/recipes/misc/trainers_manual.json
 a50baf38805c71b5d245aa2fe5532d81da68483c data/umapyoi/advancement/recipes/misc/uma_ticket.json
 af8f758e36ed6a984094863d0e77b67ec3602539 data/umapyoi/advancement/recipes/redstone/gate_door.json
 2b773a73abca49840aa083062e2802847b4269ee data/umapyoi/recipe/blank_ticket.json
 82abc17a28eff9245d961cd1f80a281260546159 data/umapyoi/recipe/card_ticket.json
+f67b685fd04be55dc0d2e8c527d4a83ffed9c2d3 data/umapyoi/recipe/common_costume.json
 d775b5f53512e06e7e4ef29cb6397f98a5497e44 data/umapyoi/recipe/cupcake.json
 cd2c560a1b051ac40596f316977cba4ad7f3c1f8 data/umapyoi/recipe/disassembly_block.json
-bf97ccc66291d007fdb54bcf199d8e0514e1f942 data/umapyoi/recipe/factor_decompose_table.json
-3d8caed382155025f5f13d9287665a0a8c5e9bf7 data/umapyoi/recipe/factor_research_table.json
+82e31b7b77fc84a148fd11dd77ad56c85df745fc data/umapyoi/recipe/factor_decompose_table.json
+deb1ba05eee5f14ee62d32f2179c68a23102536b data/umapyoi/recipe/factor_research_table.json
 6d4de33b7622749c6c132e7ee3383becbc2cde7a data/umapyoi/recipe/gate.json
 4795f7bc47218103fc9d823538b871feae60af89 data/umapyoi/recipe/gate_door.json
 8a48181672c20ecc175d9bdd4f924da9cb89fab0 data/umapyoi/recipe/hachimi_big.json
 91d356c4c31d0302333f3220d0cba7e661f233da data/umapyoi/recipe/hachimi_mid.json
 442b041628fa2765dd6f1146d8cc3dff868f99f6 data/umapyoi/recipe/jewel.json
+ca66f5484572c8cecf56fabd337fc8a80b9c6ced data/umapyoi/recipe/kindergarten_uniform.json
 854c9c98b2ab570f138ed6dc8a50d04de6392580 data/umapyoi/recipe/large_energy_drink.json
 5a172d2747093dc7f14871a11d21a9f788e32255 data/umapyoi/recipe/medium_energy_drink.json
 c161b7ee67f3660a6c5ec391203e125405a83896 data/umapyoi/recipe/race_register.json
@@ -61,6 +66,7 @@ b10479f82cbbf1312eaaa8ba9d48525847aaa3b4 data/umapyoi/recipe/small_energy_drink.
 e3cd3d062add5391ec42c18376ca397061efd30c data/umapyoi/recipe/sr_uma_ticket.json
 e3f24f05fd4e2b95f067ef9369ce78b68585f464 data/umapyoi/recipe/ssr_card_ticket.json
 8657610235527bd985b14dbff92167927c5ca27f data/umapyoi/recipe/ssr_uma_ticket.json
+0136f36126ab756c6c4855da7e261bd9af67d169 data/umapyoi/recipe/starting_future.json
 7c34a7d13a5adb01e3b51069842ef9c12ecd6754 data/umapyoi/recipe/summer_uniform.json
 02165864cca74ce34399e5e2f03c5b09908c82cf data/umapyoi/recipe/sweet_cupcake.json
 38bb806401725ea49dc9759bac5d3c0fc4a66847 data/umapyoi/recipe/swimsuit.json

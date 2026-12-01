@@ -287,7 +287,7 @@ public class GiveUmaSoul {
             ctx.getSource().sendFailure(Component.translatable("umapyoi.command.parse.unknown.umadata", uma));
             return 0;
         }
-        ItemStack umaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), uma, umaData).copy();
+        ItemStack umaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), uma, umaData, ctx.getSource().registryAccess()).copy();
 
         switch (growth) {
             case "RETIRED":

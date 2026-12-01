@@ -3,6 +3,7 @@
   "category": "misc",
   "key": {
     "F": {
+      "type": "umapyoi:factor",
       "item": "umapyoi:uma_factor_item"
     },
     "J": {

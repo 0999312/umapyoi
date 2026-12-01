@@ -1,5 +1,6 @@
 package net.tracen.umapyoi.utils;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.tracen.umapyoi.item.data.DataComponentsTypeRegistry;
@@ -13,12 +14,12 @@ public final class ResultRankingUtils {
     	return 0;
     }
 
-    public static int generateRanking(ItemStack soul) {
+    public static int generateRanking(ItemStack soul, HolderLookup.Provider provider) {
         UmaDataBasicStatus property = UmaSoulUtils.getProperty(soul);
         int skills = 0;
         
         for(ResourceLocation skill : UmaSoulUtils.getSkills(soul)) {
-            skills += UmaSkillRegistry.REGISTRY.get(skill).getSkillLevel();
+            skills += UmaSkillRegistry.GLOBAL.get(provider, skill).getSkillLevel();
         }
         
         return ResultRankingUtils

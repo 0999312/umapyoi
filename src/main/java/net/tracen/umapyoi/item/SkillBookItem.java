@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -29,9 +30,9 @@ public class SkillBookItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        tooltipComponents.add(this.getSkill(stack).getDescription().copy().withStyle(ChatFormatting.GRAY));
+        tooltipComponents.add(this.getSkill(stack, context.registries()).getDescription(context.registries()).copy().withStyle(ChatFormatting.GRAY));
         if(tooltipFlag.isAdvanced() || UmapyoiConfig.DISPLAY_DETAIL.get()) {
-            tooltipComponents.add(this.getSkill(stack).getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+            tooltipComponents.add(this.getSkill(stack, context.registries()).getDescriptionDetail(context.registries()).copy().withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 
@@ -43,11 +44,11 @@ public class SkillBookItem extends Item {
         return skillID.getNamespace();
     }
 
-    public UmaSkill getSkill(ItemStack stack) {
+    public UmaSkill getSkill(ItemStack stack, HolderLookup.Provider provider) {
         ResourceLocation skillID = Optional
                 .ofNullable(stack.get(DataComponentsTypeRegistry.DATA_LOCATION).name())
                 .orElse(UmaSkillRegistry.BASIC_PACE.getId());
-        return Optional.ofNullable(UmaSkillRegistry.REGISTRY.get(skillID)).orElse(UmaSkillRegistry.BASIC_PACE.get());
+        return Optional.ofNullable(UmaSkillRegistry.GLOBAL.get(provider, skillID)).orElse(UmaSkillRegistry.BASIC_PACE.get());
     }
 
 }

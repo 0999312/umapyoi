@@ -5,6 +5,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.tracen.umapyoi.Umapyoi;
+import net.tracen.umapyoi.registry.custom.DatapackProvider;
+import net.tracen.umapyoi.registry.custom.DefaultProvider;
+import net.tracen.umapyoi.registry.custom.DeferredProvider;
+import net.tracen.umapyoi.registry.custom.MapLikeCustomRegistry;
 import net.tracen.umapyoi.registry.skills.*;
 import net.tracen.umapyoi.registry.skills.passive.PassiveSkill;
 
@@ -12,9 +16,7 @@ public class UmaSkillRegistry {
     public static final DeferredRegister<UmaSkill> SKILLS = DeferredRegister.create(UmaSkill.REGISTRY_KEY,
             Umapyoi.MODID);
 
-    public static final Registry<UmaSkill> REGISTRY = SKILLS.makeRegistry(builder->{
-    	builder.defaultKey(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "basic_pace"));
-    });
+    public static final Registry<UmaSkill> REGISTRY = SKILLS.makeRegistry(b -> {});
 
     public static final DeferredHolder<UmaSkill, UmaSkill> BASIC_PACE = SKILLS.register("basic_pace",
             () -> new SpeedSkill(new UmaSkill.Builder().level(1).type(SkillType.BUFF), 400));
@@ -84,4 +86,6 @@ public class UmaSkillRegistry {
             () -> new TetherSkill(new UmaSkill.Builder().level(1).upperSkill(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "dominator")).type(SkillType.HINDER).actionPoint(400).requiredWisdom(2)));
     public static final DeferredHolder<UmaSkill, UmaSkill> DOMINATOR = SKILLS.register("dominator",
             () -> new TetherSkill(new UmaSkill.Builder().level(2).type(SkillType.HINDER).actionPoint(900).requiredWisdom(4)));
+
+    public static final MapLikeCustomRegistry<ResourceLocation, UmaSkill> GLOBAL = new MapLikeCustomRegistry<>(new DeferredProvider<>(REGISTRY), new DatapackProvider<>(DataUmaSkill.REGISTRY_KEY), new DefaultProvider<>(() -> ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "basic_pace"), BASIC_PACE));
 }

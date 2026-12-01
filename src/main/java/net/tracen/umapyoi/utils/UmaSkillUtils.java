@@ -2,6 +2,7 @@ package net.tracen.umapyoi.utils;
 
 import java.util.List;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
@@ -17,11 +18,11 @@ import net.tracen.umapyoi.registry.training.card.SupportEntry;
 
 public class UmaSkillUtils {
 
-    public static SupportStack getSkillSupport(UmaSkill skill) {
+    public static SupportStack getSkillSupport(UmaSkill skill, HolderLookup.Provider provider) {
         if (skill == null)
             return SupportStack.EMPTY;
         SupportStack result = new SupportStack(TrainingSupportRegistry.SKILL_SUPPORT.get(), 1);
-        result.getOrCreateTag().putString("skill", UmaSkillRegistry.REGISTRY.getKey(skill).toString());
+        result.getOrCreateTag().putString("skill", UmaSkillRegistry.GLOBAL.getKey(provider, skill).toString());
         return result;
     }
 
@@ -33,12 +34,12 @@ public class UmaSkillUtils {
         return result;
     }
 
-    public static ItemStack getSkillBook(UmaSkill skill) {
+    public static ItemStack getSkillBook(UmaSkill skill, HolderLookup.Provider provider) {
         if (skill == null)
             return ItemStack.EMPTY;
         ItemStack result = new ItemStack(ItemRegistry.SKILL_BOOK.get());
         result.update(DataComponentsTypeRegistry.DATA_LOCATION, new DataLocation(UmaSkillRegistry.BASIC_PACE.getId()), 
-        		loc -> new DataLocation(UmaSkillRegistry.REGISTRY.getKey(skill)));
+        		loc -> new DataLocation(UmaSkillRegistry.GLOBAL.getKey(provider, skill)));
         return result;
     }
     
@@ -46,16 +47,16 @@ public class UmaSkillUtils {
         UmaSoulUtils.setActionPoint(stack, UmaSoulUtils.getMaxActionPoint(stack));
     }
 
-    public static void learnSkill(ItemStack stack, ResourceLocation skill) {
+    public static void learnSkill(ItemStack stack, ResourceLocation skill, HolderLookup.Provider provider) {
         if (!UmaSoulUtils.hasEmptySkillSlot(stack))
             return;
-        if (skill != null && UmaSkillRegistry.REGISTRY.containsKey(skill)) {
-            UmaSkill skillItem = UmaSkillRegistry.REGISTRY.get(skill);
+        if (skill != null && UmaSkillRegistry.GLOBAL.containsKey(provider, skill)) {
+            UmaSkill skillItem = UmaSkillRegistry.GLOBAL.get(provider, skill);
             if(skillItem.getUpperSkill() !=null)
                 if (hasLearnedSkill(stack, skillItem.getUpperSkill()))
                     return;
             
-            int lowerSkillIndex = getLowerSkillIndex(stack, skill);
+            int lowerSkillIndex = getLowerSkillIndex(stack, skill, provider);
             if (lowerSkillIndex != -1)
             	UmaSoulUtils.setSkill(stack, lowerSkillIndex, skill);
             
@@ -63,7 +64,7 @@ public class UmaSkillUtils {
                 UmaSoulUtils.addSkill(stack, skill);
             
         }
-        NeoForge.EVENT_BUS.post(new SkillEvent.LearnSkillEvent(skill, stack));
+        NeoForge.EVENT_BUS.post(new SkillEvent.LearnSkillEvent(skill, stack, provider));
     }
 
     public static boolean hasLearnedSkill(ItemStack stack, ResourceLocation skill) {
@@ -71,11 +72,11 @@ public class UmaSkillUtils {
         return skills.contains(skill);
     }
     
-    public static int getLowerSkillIndex(ItemStack stack, ResourceLocation skill) {
+    public static int getLowerSkillIndex(ItemStack stack, ResourceLocation skill, HolderLookup.Provider provider) {
     	List<ResourceLocation> skills = UmaSoulUtils.getSkills(stack);
         UmaSkill target = null;
         for(int i = 0;i<skills.size();i++) {
-            target = UmaSkillRegistry.REGISTRY.get(skills.get(i));
+            target = UmaSkillRegistry.GLOBAL.get(provider, skills.get(i));
             if(target.getUpperSkill() == null)
                 continue;
             if(target !=null && target.getUpperSkill().equals(skill))

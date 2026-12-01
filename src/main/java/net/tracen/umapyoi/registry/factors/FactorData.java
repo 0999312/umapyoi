@@ -24,5 +24,4 @@ public record FactorData(ResourceLocation id, int level, Optional<CompoundTag> t
 			ByteBufCodecs.OPTIONAL_COMPOUND_TAG, FactorData::tag,
 			FactorData::new
 	);
-	
 }

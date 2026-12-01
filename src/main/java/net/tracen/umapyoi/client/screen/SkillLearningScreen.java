@@ -1,5 +1,6 @@
 package net.tracen.umapyoi.client.screen;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.network.chat.Component;
@@ -31,12 +32,13 @@ public class SkillLearningScreen extends ItemCombinerScreen<SkillLearningMenu> {
         graphic.drawString(this.font, this.playerInventoryTitle, 8, this.imageHeight - 96 + 2, 4210752);
         UmaSkill skill = this.getBookSkill();
         if (skill != null) {
-            graphic.drawString(this.font, skill.getDescription(), 51, 20, 0x794016);
+            var provider = Minecraft.getInstance().getConnection().registryAccess();
+            graphic.drawString(this.font, skill.getDescription(provider), 51, 20, 0x794016);
             ItemStack soul = this.getMenu().getSlot(0).hasItem() ? this.getMenu().getSlot(0).getItem()
                     : ItemStack.EMPTY;
             boolean has_retired = !soul.has(DataComponentsTypeRegistry.UMADATA_TRAINING);
             boolean has_learned = UmaSoulUtils.getSkills(soul)
-                    .contains(UmaSkillRegistry.REGISTRY.getKey(skill));
+                    .contains(UmaSkillRegistry.GLOBAL.getKey(provider, skill));
             boolean has_learned_upper = skill.getUpperSkill() != null && 
                     UmaSoulUtils.getSkills(soul).contains(skill.getUpperSkill());
             boolean slot_needed = !soul.isEmpty() && !UmaSoulUtils.hasEmptySkillSlot(soul);
@@ -75,7 +77,7 @@ public class SkillLearningScreen extends ItemCombinerScreen<SkillLearningMenu> {
     private UmaSkill getBookSkill() {
         ItemStack book = this.getMenu().getSlot(1).hasItem() ? this.getMenu().getSlot(1).getItem() : ItemStack.EMPTY;
         if (book.getItem()instanceof SkillBookItem skillBook) {
-            UmaSkill skill = skillBook.getSkill(book);
+            UmaSkill skill = skillBook.getSkill(book, Minecraft.getInstance().getConnection().registryAccess());
             return skill;
         }
         return null;

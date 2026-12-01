@@ -1,6 +1,7 @@
 package net.tracen.umapyoi.registry.skills;
 
 import net.minecraft.Util;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -51,39 +52,35 @@ public class UmaSkill{
         return actionPoint;
     }
 
-    public Component getDescription() {
-        return Component.translatable(this.getDescriptionId());
+    public Component getDescription(HolderLookup.Provider provider) {
+        return Component.translatable(this.getDescriptionId(provider));
     }
 
-    public String toString() {
-        return UmaSkillRegistry.REGISTRY.getKey(this).toString();
-    }
-
-    protected String getOrCreateDescriptionId() {
+    protected String getOrCreateDescriptionId(HolderLookup.Provider provider) {
         if (this.descriptionId == null) {
-            this.descriptionId = Util.makeDescriptionId("uma_skill", UmaSkillRegistry.REGISTRY.getKey(this));
+            this.descriptionId = Util.makeDescriptionId("uma_skill", UmaSkillRegistry.GLOBAL.getKey(provider, this));
         }
         return this.descriptionId;
     }
 
-    public String getDescriptionId() {
-        return this.getOrCreateDescriptionId();
+    public String getDescriptionId(HolderLookup.Provider provider) {
+        return this.getOrCreateDescriptionId(provider);
     }
 
-    public Component getDescriptionDetail() {
-        return Component.translatable(this.getDetailDescriptionId());
+    public Component getDescriptionDetail(HolderLookup.Provider provider) {
+        return Component.translatable(this.getDetailDescriptionId(provider));
     }
 
-    protected String getOrCreateDescriptionDetail() {
-        return this.getDescriptionId()+".desc";
+    protected String getOrCreateDescriptionDetail(HolderLookup.Provider provider) {
+        return this.getDescriptionId(provider)+".desc";
     }
 
-    public String getDetailDescriptionId() {
-        return this.getOrCreateDescriptionDetail();
+    public String getDetailDescriptionId(HolderLookup.Provider provider) {
+        return this.getOrCreateDescriptionDetail(provider);
     }
 
     public void applySkill(Level level, LivingEntity user) {
-        Umapyoi.getLogger().error(String.format("Wait, %s is an empty skill! Call the dev!", this.toString()));
+        Umapyoi.getLogger().error("Wait, {} is an empty skill! Call the dev!", UmaSkillRegistry.GLOBAL.getKey(level.registryAccess(), this));
     }
 
     public SoundEvent getSound() {

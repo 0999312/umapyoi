@@ -2,6 +2,7 @@ package net.tracen.umapyoi.item;
 
 import net.minecraft.Util;
 import net.minecraft.core.Holder.Reference;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -21,7 +22,11 @@ public class UmaCostumeItem extends Item {
     }
     
     public static Stream<Reference<CosmeticData>> sortedCosmeticDataList(HolderLookup.Provider provider) {
-        return UmapyoiAPI.getCosmeticDataRegistry(provider).listElements().sorted(UmaCostumeItem.COMPARATOR);
+        return sortedCosmeticDataList(UmapyoiAPI.getCosmeticDataRegistry(provider));
+    }
+
+    public static Stream<Reference<CosmeticData>> sortedCosmeticDataList(HolderLookup<CosmeticData> provider) {
+        return provider.listElements().sorted(UmaCostumeItem.COMPARATOR);
     }
     
     @Override

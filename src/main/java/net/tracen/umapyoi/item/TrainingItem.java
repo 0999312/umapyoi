@@ -62,7 +62,7 @@ public class TrainingItem extends Item implements SupportContainer {
             return InteractionResultHolder.fail(tranining);
         }
         
-        if (this.getSupport().applySupport(soul, pLevel.getRandom())) {
+        if (this.getSupport().applySupport(soul, pLevel.getRandom(), pLevel.registryAccess())) {
             UmaSoulUtils.downLearningTimes(soul);
             pPlayer.getCooldowns().addCooldown(tranining.getItem(), 30);
             tranining.shrink(1);
@@ -90,7 +90,7 @@ public class TrainingItem extends Item implements SupportContainer {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        tooltipComponents.add(this.getSupport().getDescription());
+        tooltipComponents.add(this.getSupport().getDescription(context.registries()));
     }
 
     @Override

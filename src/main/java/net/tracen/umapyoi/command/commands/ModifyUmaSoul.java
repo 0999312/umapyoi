@@ -133,7 +133,7 @@ public class ModifyUmaSoul {
                         Commands.literal("add").then(
                                 Commands.argument("id", ResourceLocationArgument.id())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
-                                                UmaSkillRegistry.REGISTRY.keySet(), builder
+                                                UmaSkillRegistry.GLOBAL.keySet(ctx.getSource().registryAccess()), builder
                                         )).executes(ctx -> addSkills(k, ctx, false)).then(
                                                 Commands.literal("force").executes(ctx -> addSkills(k, ctx, true))
                                         )
@@ -146,7 +146,7 @@ public class ModifyUmaSoul {
                         ).then(
                                 Commands.argument("id", ResourceLocationArgument.id())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
-                                                UmaSkillRegistry.REGISTRY.keySet(), builder
+                                                UmaSkillRegistry.GLOBAL.keySet(ctx.getSource().registryAccess()), builder
                                         )).executes(ctx -> removeSpecificSkill(k, ctx))
                         )
                 )
@@ -573,7 +573,7 @@ public class ModifyUmaSoul {
             return 0;
         }
         ResourceLocation rl = ResourceLocationArgument.getId(ctx, "id");
-        if (!UmaSkillRegistry.REGISTRY.containsKey(rl)) {
+        if (!UmaSkillRegistry.GLOBAL.containsKey(ctx.getSource().registryAccess(), rl)) {
             ctx.getSource().sendFailure(Component.translatable("umapyoi.command.parse.unknown.skill", rl));
             return 0;
         }
@@ -598,7 +598,7 @@ public class ModifyUmaSoul {
         if (soul == null) return 0;
 
         ResourceLocation rl = ResourceLocationArgument.getId(ctx, "id");
-        if (!UmaSkillRegistry.REGISTRY.containsKey(rl)) {
+        if (!UmaSkillRegistry.GLOBAL.containsKey(ctx.getSource().registryAccess(), rl)) {
             ctx.getSource().sendFailure(Component.translatable("umapyoi.command.parse.unknown.skill", rl));
             return 0;
         }

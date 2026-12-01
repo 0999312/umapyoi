@@ -46,6 +46,10 @@ public class UmasoulIngredient implements ICustomIngredient {
         dummyStack = items.stream().map(ItemStack::new).collect(Collectors.toSet());
     }
 
+    public static UmasoulIngredient of(RequestUma request, HolderGetter<UmaData> getter) {
+        return new UmasoulIngredient(Set.of(ItemRegistry.BLANK_UMA_SOUL.get()), request, getter);
+    }
+
     @Override
     public boolean test(ItemStack input) {
         if (input == null)
@@ -59,7 +63,7 @@ public class UmasoulIngredient implements ICustomIngredient {
         if (getter instanceof HolderLookup<UmaData> l) {
             lookup = l;
         } else if (FMLEnvironment.dist == Dist.CLIENT) {
-            Level level = Minecraft.getInstance().level;
+            var level = Minecraft.getInstance().getConnection();
             if (level != null) {
                 var opt = level.registryAccess().lookup(UmaData.REGISTRY_KEY);
                 if (opt.isPresent()) {
