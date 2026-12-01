@@ -45,7 +45,7 @@ public class UmaDataTagProvider extends TagsProvider<UmaData> {
             .add(UmaDataRegistry.CHRONO_GENESIS);
         this.tag(UmapyoiUmaDataTags.TANNED_SKIN).add(UmaDataRegistry.DARLEY_ARABIAN).add(UmaDataRegistry.HISHI_AMAZON);
         this.tag(UmapyoiUmaDataTags.STUCK_MODEL);
-        this.tag(UmapyoiUmaDataTags.ALTER_MODEL).add(UmaDataRegistry.AGNES_DIGITAL).add(UmaDataRegistry.TRANSCEND);
+        this.tag(UmapyoiUmaDataTags.ALTER_MODEL).add(UmaDataRegistry.AGNES_DIGITAL).add(UmaDataRegistry.TRANSCEND).add(UmaDataRegistry.VICTOIRE_PISA);
     }
 
 }

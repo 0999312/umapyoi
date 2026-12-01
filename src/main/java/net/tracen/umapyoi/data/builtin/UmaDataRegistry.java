@@ -168,6 +168,8 @@ public class UmaDataRegistry {
     public static final ResourceKey<UmaData> SEIUN_SKY_SWIM = register("seiun_sky_swim");
     public static final ResourceKey<UmaData> PHALAENOPSIS = register("phalaenopsis");
 
+    public static final ResourceKey<UmaData> VICTOIRE_PISA = register("victoire_pisa");
+
     public static void registerAll(BootstapContext<UmaData> bootstrap) {
     	
         bootstrap.register(AGNES_DIGITAL, UmaData.createNewUmamusume("agnes_digital", GachaRanking.SR, new int[] {8, 8, 7, 0, 7}, new Aptitude[]{Aptitude.A, Aptitude.A, Aptitude.F, Aptitude.A, Aptitude.A, Aptitude.G}, Position.LATE_SURGER));
@@ -329,6 +331,8 @@ public class UmaDataRegistry {
         bootstrap.register(IKUNO_DICTUS, UmaData.createNewUmamusume("ikuno_dictus", GachaRanking.SR, new int[] { 0, 0, 0, 20, 10 }, new Aptitude[] { Aptitude.D, Aptitude.A, Aptitude.A, Aptitude.D, Aptitude.A, Aptitude.G }, Position.PACE_CHASER));
         bootstrap.register(SEIUN_SKY_SWIM, UmaData.createNewUmamusume("seiun_sky", GachaRanking.SSR, new int[] { 0, 0, 5, 10, 15 }, new Aptitude[] { Aptitude.G, Aptitude.C, Aptitude.A, Aptitude.A, Aptitude.A, Aptitude.G }, Position.FRONT_RUNNER));
         bootstrap.register(PHALAENOPSIS, UmaData.createNewUmamusume("phalaenopsis", GachaRanking.SR, new int[] { 0, 10, 10, 10, 0 }, new Aptitude[] { Aptitude.D, Aptitude.A, Aptitude.A, Aptitude.F, Aptitude.A, Aptitude.F }, Position.PACE_CHASER));
+
+        bootstrap.register(VICTOIRE_PISA, UmaData.createNewUmamusume("victoire_pisa", GachaRanking.SR, new int[] { 0, 10, 0, 10, 10 }, new Aptitude[] { Aptitude.A, Aptitude.A, Aptitude.G, Aptitude.B, Aptitude.A, Aptitude.B }, Position.PACE_CHASER));
     }
 
     private static ResourceKey<UmaData> register(String id) {

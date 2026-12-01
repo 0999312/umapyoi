@@ -638,6 +638,8 @@ public class UmapyoiLangProvider extends AbstractLangProvider {
         addUma(UmaDataRegistry.SEIUN_SKY_SWIM, "[Whimsical Orange of the Shore] Seiun Sky");
         addUma(UmaDataRegistry.PHALAENOPSIS, "Phalaenopsis");
 
+        addUma(UmaDataRegistry.VICTOIRE_PISA, "Victoire Pisa");
+
         add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "super_creek")), "Super Creek");
 
         add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "orfevre")), "Orfevre");
