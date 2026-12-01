@@ -135,13 +135,13 @@ public class UmapyoiConfig {
                 .defineInRange("stat_limit_reduction", 0.6D, 0D, 1D);
 
         SLOW_METABOLISM_PROBABILITY = COMMON_BUILDER.comment("Determines the probability of getting Slow Metabolism effect after player eaten certain food.")
-                .defineInRange("slow_metabolism_probability", 0.05d, 0d, 1d);
+                .defineInRange("slow_metabolism_probability", 0.025d, 0d, 1d);
 
         NIGHT_OWL_THRESHOLD = COMMON_BUILDER.comment("Determines how long of sleepless time before Night Owl effect may occur, unit: tick")
                 .defineInRange("night_owl_threshold", 72000L, 0L, Long.MAX_VALUE);
 
         NIGHT_OWL_PROBABILITY_DOWN_MOTIVATION = COMMON_BUILDER.comment("Determines the probability of motivation down per second")
-                .defineInRange("night_owl_probability_down_motivation", 0.01d, 0d, 1d);
+                .defineInRange("night_owl_probability_down_motivation", 0.0005d, 0d, 1d);
 
         GRANT_GUIDE_ON_FIRST_JOIN = COMMON_BUILDER.comment("Determines if the guide would be given to player on their first join to the world or not.")
                 .define("grant_guide_on_first_join", true);

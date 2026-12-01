@@ -1,4 +1,6 @@
-// 1.21.1	2026-12-01T18:21:40.3210564	Recipes
+// 1.21.1	2026-12-01T21:56:32.309426	Recipes
+c18a5fb3704970835f64a82158a509da445629f4 data/umapyoi/advancement/recipes/combat/baseball_bat.json
+7a96aae786b0fe33673d6d50256496d2154754ee data/umapyoi/advancement/recipes/combat/naginata.json
 c784ae52f6dc21c7aa839ff594140619bde2095a data/umapyoi/advancement/recipes/combat/summer_uniform.json
 ab021c19f27e14b05f43eafa04f6fb79b1bf49e9 data/umapyoi/advancement/recipes/combat/swimsuit.json
 7d0efe273a4f606086073c09c3031a8f9a7687d8 data/umapyoi/advancement/recipes/combat/trainning_suit.json
@@ -42,11 +44,12 @@ a5dfd5d97577a6c00b3491ec338d19d746a9780e data/umapyoi/advancement/recipes/misc/s
 2c04908522a4ff38c8091a99761631586fc59162 data/umapyoi/advancement/recipes/misc/trainers_manual.json
 a50baf38805c71b5d245aa2fe5532d81da68483c data/umapyoi/advancement/recipes/misc/uma_ticket.json
 af8f758e36ed6a984094863d0e77b67ec3602539 data/umapyoi/advancement/recipes/redstone/gate_door.json
+bb4e6d20c7559432c01f05d03ccaa211e099ebcb data/umapyoi/recipe/baseball_bat.json
 2b773a73abca49840aa083062e2802847b4269ee data/umapyoi/recipe/blank_ticket.json
 82abc17a28eff9245d961cd1f80a281260546159 data/umapyoi/recipe/card_ticket.json
 f67b685fd04be55dc0d2e8c527d4a83ffed9c2d3 data/umapyoi/recipe/common_costume.json
 d775b5f53512e06e7e4ef29cb6397f98a5497e44 data/umapyoi/recipe/cupcake.json
-cd2c560a1b051ac40596f316977cba4ad7f3c1f8 data/umapyoi/recipe/disassembly_block.json
+a81398ea0dc20bd49b29fdf499e418cc4099900b data/umapyoi/recipe/disassembly_block.json
 82e31b7b77fc84a148fd11dd77ad56c85df745fc data/umapyoi/recipe/factor_decompose_table.json
 deb1ba05eee5f14ee62d32f2179c68a23102536b data/umapyoi/recipe/factor_research_table.json
 6d4de33b7622749c6c132e7ee3383becbc2cde7a data/umapyoi/recipe/gate.json
@@ -60,6 +63,7 @@ ca66f5484572c8cecf56fabd337fc8a80b9c6ced data/umapyoi/recipe/kindergarten_unifor
 5a172d2747093dc7f14871a11d21a9f788e32255 data/umapyoi/recipe/medium_energy_drink.json
 e6ddf422164eb2b7edb856997d6d907dee2d365b data/umapyoi/recipe/meni_shuki_rush_sshu_black.json
 a4bc7938554f582f62dafdab07a8d63e782a883c data/umapyoi/recipe/meni_shuki_rush_sshu_pink.json
+ae2858c5e60e7e0d8fe5930ef1a0374180489129 data/umapyoi/recipe/naginata.json
 c161b7ee67f3660a6c5ec391203e125405a83896 data/umapyoi/recipe/race_register.json
 8c43af77052b1e4e457c49218803a11bc17de83b data/umapyoi/recipe/race_select_block.json
 262968f91a37c6f44c1cfae642266dbf2f3cb6a9 data/umapyoi/recipe/race_ticket.json
