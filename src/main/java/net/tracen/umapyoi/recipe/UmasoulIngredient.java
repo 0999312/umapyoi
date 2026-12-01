@@ -66,16 +66,15 @@ public class UmasoulIngredient extends Ingredient {
     @Override
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            Level level = Minecraft.getInstance().level;
-            if (level == null) return super.getItems();
+            var access = Minecraft.getInstance().getConnection().registryAccess();
             ArrayList<ItemStack> result = new ArrayList<>();
             for (var item: items) {
-                UmaSoulItem.sortedUmaDataList(level.registryAccess())
+                UmaSoulItem.sortedUmaDataList(access)
                         .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
                         .filter(this.request::test)
                         .forEach(result::add);
             }
-            return result.toArray(new ItemStack[0]);
+            return result.toArray(ItemStack[]::new);
         }
         return super.getItems();
     }

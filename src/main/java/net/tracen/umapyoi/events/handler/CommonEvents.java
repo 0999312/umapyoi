@@ -72,7 +72,7 @@ public class CommonEvents {
         var umaSoul = event.getUmaSoul();
         UmaSkillUtils.syncActionPoint(umaSoul);
         CompoundTag tag = umaSoul.getOrCreateTag();
-        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul));
+        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul, event.holder()));
     }
 
     @SubscribeEvent
@@ -80,7 +80,7 @@ public class CommonEvents {
         var umaSoul = event.getUmaSoul();
         UmaSkillUtils.syncActionPoint(umaSoul);
         CompoundTag tag = umaSoul.getOrCreateTag();
-        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul));
+        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul, event.holder()));
     }
     
     @SubscribeEvent
@@ -88,7 +88,7 @@ public class CommonEvents {
         var umaSoul = event.getUmaSoul();
         UmaSkillUtils.syncActionPoint(umaSoul);
         CompoundTag tag = umaSoul.getOrCreateTag();
-        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul));
+        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(umaSoul, event.holder()));
     }
 
     @SubscribeEvent

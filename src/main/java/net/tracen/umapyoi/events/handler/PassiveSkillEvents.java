@@ -1,8 +1,13 @@
 package net.tracen.umapyoi.events.handler;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -11,6 +16,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootDataType;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -18,12 +29,15 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.tracen.umapyoi.Umapyoi;
 import net.tracen.umapyoi.UmapyoiConfig;
 import net.tracen.umapyoi.api.UmapyoiAPI;
 import net.tracen.umapyoi.data.tag.UmapyoiBlockTags;
 import net.tracen.umapyoi.events.ApplyUmasoulAttributeEvent;
 import net.tracen.umapyoi.registry.UmaSkillRegistry;
 import net.tracen.umapyoi.registry.UmapyoiAttributesRegistry;
+import net.tracen.umapyoi.registry.skills.DataUmaSkill;
+import net.tracen.umapyoi.registry.skills.SkillType;
 import net.tracen.umapyoi.utils.UmaSoulUtils;
 import net.tracen.umapyoi.utils.UmaStatusUtils.StatusType;
 
@@ -32,6 +46,43 @@ public class PassiveSkillEvents {
 
     public static final UUID PASSIVEUUID = UUID.fromString("306e284a-8a74-11ee-b9d1-0242ac120002");
     public static final UUID SPRINTUUID = UUID.fromString("0591c346-7c25-4171-b2bd-66e9824f1c90");
+
+    @SubscribeEvent
+    public static void passiveSkill_data(ApplyUmasoulAttributeEvent event) {
+        var soul = event.getUmaSoul();
+        var entity = event.getSlotContext().entity();
+        var level = entity.level();
+        var server = level.getServer();
+        if (server == null) {
+            Umapyoi.getLogger().error("data passive skill trigger in client");
+            return;
+        }
+        LootParams params = new LootParams.Builder((ServerLevel) level)
+                .withParameter(LootContextParams.THIS_ENTITY, entity)
+                .withParameter(LootContextParams.ORIGIN, entity.position())
+                .create(LootContextParamSets.COMMAND);
+        LootContext ctx = new LootContext.Builder(params).create(null);
+
+        UmaSoulUtils.getSkills(soul).stream()
+                .map(Tag::getAsString)
+                .map(ResourceLocation::tryParse)
+                .filter(Objects::nonNull)
+                .map(k -> UmaSkillRegistry.GLOBAL.get(event.getSlotContext().entity().level().registryAccess(), k))
+                .filter(Objects::nonNull)
+                .filter(v -> v instanceof DataUmaSkill)
+                .map(v -> (DataUmaSkill) v)
+                .filter(v -> v.getType().equals(SkillType.PASSIVE))
+                .filter(v -> v.passiveDescribers != null)
+                .flatMap(v -> v.passiveDescribers.stream())
+                .filter(p -> {
+                    if (p.predicate() == null) return !p.inverted();
+                    LootItemCondition condition = server.getLootData().getElement(LootDataType.PREDICATE, p.predicate());
+                    if (condition == null) return p.inverted();
+                    return condition.test(ctx) ^ p.inverted();
+                })
+                .flatMap(p -> p.modifiers().stream())
+                .forEach(p -> event.getAttributes().put(p.attribute(), p.modifier()));
+    }
 
     @SubscribeEvent
     public static void testPassiveSkill_im(ApplyUmasoulAttributeEvent event) {

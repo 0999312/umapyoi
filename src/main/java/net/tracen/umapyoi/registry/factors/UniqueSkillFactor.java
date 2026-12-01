@@ -1,5 +1,6 @@
 package net.tracen.umapyoi.registry.factors;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -16,27 +17,27 @@ public class UniqueSkillFactor extends UmaFactor {
     }
 
     @Override
-    public void applyFactor(ItemStack soul, UmaFactorStack stack) {
+    public void applyFactor(ItemStack soul, UmaFactorStack stack, HolderLookup.Provider provider) {
         ResourceLocation skill = ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill"));
-        UmaSkillUtils.learnSkill(soul, skill);
+        UmaSkillUtils.learnSkill(soul, skill, provider);
     }
 
     @Override
-    public Component getDescription(UmaFactorStack stack) {
+    public Component getDescription(UmaFactorStack stack, HolderLookup.Provider lookup) {
         ResourceLocation skill = ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill"));
-        if (skill != null && UmaSkillRegistry.REGISTRY.get().containsKey(skill)) {
-            UmaSkill result = UmaSkillRegistry.REGISTRY.get().getValue(skill);
-            return result.getDescription();
+        if (skill != null && UmaSkillRegistry.GLOBAL.containsKey(lookup, skill)) {
+            UmaSkill result = UmaSkillRegistry.GLOBAL.get(lookup, skill);
+            return result.getDescription(lookup);
         }
-        return super.getDescription(stack);
+        return super.getDescription(stack, lookup);
     }
 
     @Override
-    public Component getDescriptionDetail(UmaFactorStack stack) {
+    public Component getDescriptionDetail(UmaFactorStack stack, HolderLookup.Provider lookup) {
         ResourceLocation skill = ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill"));
-        if (skill != null && UmaSkillRegistry.REGISTRY.get().containsKey(skill)) {
-            UmaSkill result = UmaSkillRegistry.REGISTRY.get().getValue(skill);
-            return result.getDescriptionDetail();
+        if (skill != null && UmaSkillRegistry.GLOBAL.containsKey(lookup, skill)) {
+            UmaSkill result = UmaSkillRegistry.GLOBAL.get(lookup, skill);
+            return result.getDescriptionDetail(lookup);
         }
         return Component.empty();
     }

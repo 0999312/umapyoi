@@ -1,5 +1,6 @@
 package net.tracen.umapyoi.registry.training;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -14,21 +15,21 @@ public class SkillSupport extends TrainingSupport {
     }
 
     @Override
-    public boolean applySupport(ItemStack soul, RandomSource rand, SupportStack stack) {
+    public boolean applySupport(ItemStack soul, RandomSource rand, SupportStack stack, HolderLookup.Provider provider) {
         ResourceLocation skill = ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill"));
         if (rand.nextFloat() < (stack.getLevel() * 0.33)) {
-                UmaSkillUtils.learnSkill(soul, skill);
+                UmaSkillUtils.learnSkill(soul, skill, provider);
                 return true;
         }
         return false;
     }
 
     @Override
-    public Component getDescription(SupportStack stack) {
+    public Component getDescription(SupportStack stack, HolderLookup.Provider provider) {
         ResourceLocation skill = ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill"));
-        if (skill != null && UmaSkillRegistry.REGISTRY.get().containsKey(skill)) {
-            UmaSkill result = UmaSkillRegistry.REGISTRY.get().getValue(skill);
-            return result.getDescription();
+        if (skill != null && UmaSkillRegistry.GLOBAL.containsKey(provider, skill)) {
+            UmaSkill result = UmaSkillRegistry.GLOBAL.get(provider, skill);
+            return result.getDescription(provider);
         }
         return super.getDescription(stack);
     }

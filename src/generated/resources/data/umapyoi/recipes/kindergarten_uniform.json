@@ -1,0 +1,22 @@
+{
+  "type": "umapyoi:shapeless_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:kindergarten_uniform",
+  "ingredients": [
+    {
+      "tag": "forge:dyes/cyan"
+    },
+    {
+      "type": "umapyoi:cosmetic",
+      "item": "umapyoi:uma_costume",
+      "request": {
+        "allows": [
+          "umapyoi:common_costume"
+        ]
+      }
+    }
+  ],
+  "result": {
+    "item": "umapyoi:uma_costume"
+  }
+}

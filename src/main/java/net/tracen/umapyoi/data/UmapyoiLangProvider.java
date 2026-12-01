@@ -1,10 +1,12 @@
 package net.tracen.umapyoi.data;
 
 import java.time.Month;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 import cn.mcmod_mmf.mmlib.data.AbstractLangProvider;
 import net.minecraft.Util;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -29,9 +31,11 @@ import net.tracen.umapyoi.registry.umadata.UmaData;
 import org.apache.commons.lang3.StringUtils;
 
 public class UmapyoiLangProvider extends AbstractLangProvider {
+    private final CompletableFuture<HolderLookup.Provider> lookupProvider;
 
-    public UmapyoiLangProvider(PackOutput gen) {
+    public UmapyoiLangProvider(PackOutput gen, CompletableFuture<HolderLookup.Provider> provider) {
         super(gen, Umapyoi.MODID, "en_us");
+        this.lookupProvider = provider;
     }
 
     @Override
@@ -1102,11 +1106,11 @@ public class UmapyoiLangProvider extends AbstractLangProvider {
     }
 
     private void addSkill(UmaSkill key, String name) {
-        add(key.getDescriptionId(), name);
+        add(key.getDescriptionId(lookupProvider.join()), name);
     }
 
     private void addSkillDetail(UmaSkill key, String name) {
-        add(key.getDetailDescriptionId(), name);
+        add(key.getDetailDescriptionId(lookupProvider.join()), name);
     }
 
     private void addFactor(UmaFactor key, String name) {

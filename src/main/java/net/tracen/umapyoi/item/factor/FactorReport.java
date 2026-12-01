@@ -14,6 +14,7 @@ import net.tracen.umapyoi.utils.UmaFactorUtils;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Optional;
 
 public class FactorReport extends Item {
     public FactorReport() {
@@ -29,14 +30,15 @@ public class FactorReport extends Item {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         getFactorStacks(pStack).stream().forEach(factor -> {
-            pTooltipComponents.add(factor.getDescription().copy().withStyle(switch (factor.getFactor().getFactorType()) {
+            var lookup = Optional.ofNullable(pLevel).map(Level::registryAccess).orElse(null);
+            pTooltipComponents.add(factor.getDescription(lookup).copy().withStyle(switch (factor.getFactor().getFactorType()) {
                 case STATUS -> ChatFormatting.BLUE;
                 case UNIQUE -> ChatFormatting.GREEN;
                 case EXTRASTATUS -> ChatFormatting.RED;
                 default -> ChatFormatting.GRAY;
             }));
             if(pIsAdvanced.isAdvanced() || UmapyoiConfig.DISPLAY_DETAIL.get()) {
-            	pTooltipComponents.add(factor.getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+            	pTooltipComponents.add(factor.getDescriptionDetail(lookup).copy().withStyle(ChatFormatting.DARK_GRAY));
             }
         });
     }

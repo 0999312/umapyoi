@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -72,15 +73,15 @@ public class UmaFactorStack {
         return level;
     }
 
-    public void applyFactor(ItemStack soul) {
-        if (!MinecraftForge.EVENT_BUS.post(new ApplyFactorEvent.Pre(this, soul))) {
-            this.getFactor().applyFactor(soul, this);
-            MinecraftForge.EVENT_BUS.post(new ApplyFactorEvent.Post(this, soul));
+    public void applyFactor(ItemStack soul, HolderLookup.Provider lookup) {
+        if (!MinecraftForge.EVENT_BUS.post(new ApplyFactorEvent.Pre(this, soul, lookup))) {
+            this.getFactor().applyFactor(soul, this, lookup);
+            MinecraftForge.EVENT_BUS.post(new ApplyFactorEvent.Post(this, soul, lookup));
         }
     }
 
-    public Component getDescription() {
-        return this.getFactor().getDescription(this);
+    public Component getDescription(HolderLookup.Provider lookup) {
+        return this.getFactor().getDescription(this, lookup);
     }
 
     @Override
@@ -171,7 +172,7 @@ public class UmaFactorStack {
         this.tag = tag;
     }
 
-	public Component getDescriptionDetail() {
-        return this.getFactor().getDescriptionDetail(this);
+	public Component getDescriptionDetail(HolderLookup.Provider lookup) {
+        return this.getFactor().getDescriptionDetail(this, lookup);
     }
 }

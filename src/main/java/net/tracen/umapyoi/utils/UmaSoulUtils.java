@@ -2,6 +2,7 @@ package net.tracen.umapyoi.utils;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -29,7 +30,7 @@ public class UmaSoulUtils {
         return Component.translatable(Util.makeDescriptionId("umadata", name));
     }
 
-    public static ItemStack initUmaSoul(ItemStack stack, ResourceLocation name, UmaData data) {
+    public static ItemStack initUmaSoul(ItemStack stack, ResourceLocation name, UmaData data, HolderLookup.Provider lookup) {
         ItemStack result = stack.copy();
         CompoundTag tag = result.getOrCreateTag();
         tag.putString("name", name.toString());
@@ -40,7 +41,7 @@ public class UmaSoulUtils {
         UmaSoulUtils.addSkill(result, data.uniqueSkill());
         tag.putInt("actionPoint", data.property()[4] * 200);
         tag.putIntArray("extraProperty", new int[] { 1, 6, 5, 0 });
-        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(result));
+        tag.putInt("resultRanking", ResultRankingUtils.generateRanking(result, lookup));
         tag.putIntArray("surfaceAptitude", Arrays.stream(data.surfaceAptitude()).map(Aptitude::ordinal).toList());
         tag.putIntArray("distanceAptitude", Arrays.stream(data.distanceAptitude()).map(Aptitude::ordinal).toList());
         return result;

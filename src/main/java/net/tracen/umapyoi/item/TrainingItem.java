@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
@@ -64,7 +65,7 @@ public class TrainingItem extends Item implements SupportContainer {
             return InteractionResultHolder.fail(training);
         }
         
-        if (this.getSupport().applySupport(soul, pLevel.getRandom())) {
+        if (this.getSupport().applySupport(soul, pLevel.getRandom(), pLevel.registryAccess())) {
             UmaSoulUtils.downLearningTimes(soul);
             pPlayer.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 0.8F + pLevel.getRandom().nextFloat() * 0.4F);
             pPlayer.getCooldowns().addCooldown(training.getItem(), 30);
@@ -94,7 +95,7 @@ public class TrainingItem extends Item implements SupportContainer {
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
-        tooltip.add(this.getSupport().getDescription());
+        tooltip.add(this.getSupport().getDescription(Minecraft.getInstance().getConnection().registryAccess()));
     }
 
     @Override

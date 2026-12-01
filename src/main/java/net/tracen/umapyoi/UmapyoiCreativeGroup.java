@@ -51,7 +51,7 @@ public class UmapyoiCreativeGroup {
                                 return;
                             }
                             if (item == ItemRegistry.SKILL_BOOK) {
-                                fillSkillBook(output);
+                                fillSkillBook(features, output);
                                 return;
                             }
                             if (item == ItemRegistry.UMA_RACE_TICKET) {
@@ -135,7 +135,7 @@ public class UmapyoiCreativeGroup {
         UmaSoulItem.sortedUmaDataList(features.holders()).forEach(
             entry -> {
                 ItemStack initUmaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(),
-                    entry.key().location(), entry.value());
+                    entry.key().location(), entry.value(), features.holders());
                 UmaSoulUtils.setPhysique(initUmaSoul, 5);
                 output.accept(initUmaSoul);
             }
@@ -177,8 +177,8 @@ public class UmapyoiCreativeGroup {
         
     }
 
-    private static void fillSkillBook(CreativeModeTab.Output output) {
-        for (ResourceLocation skill : UmaSkillRegistry.REGISTRY.get().getKeys()) {
+    private static void fillSkillBook(CreativeModeTab.ItemDisplayParameters features, CreativeModeTab.Output output) {
+        for (ResourceLocation skill : UmaSkillRegistry.GLOBAL.keySet(features.holders())) {
             ItemStack result = ItemRegistry.SKILL_BOOK.get().getDefaultInstance();
             result.getOrCreateTag().putString("skill", skill.toString());
             output.accept(result);

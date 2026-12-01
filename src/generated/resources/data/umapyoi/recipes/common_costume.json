@@ -1,6 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "type": "umapyoi:shaped_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:common_costume",
   "key": {
     "I": {
       "item": "minecraft:white_wool"
@@ -17,5 +18,5 @@
   "result": {
     "item": "umapyoi:uma_costume"
   },
-  "show_notification": false
+  "show_notification": true
 }
