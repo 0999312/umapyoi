@@ -23,6 +23,7 @@ import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.SupportCardItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
 import net.tracen.umapyoi.registry.training.card.SupportCard;
 
 import javax.annotation.CheckForNull;
@@ -59,13 +60,7 @@ public class SupportCardIngredient implements ICustomIngredient {
         if (getter instanceof HolderLookup<SupportCard> l) {
             lookup = l;
         } else if (FMLEnvironment.dist == Dist.CLIENT) {
-            Level level = Minecraft.getInstance().level;
-            if (level != null) {
-                var opt = level.registryAccess().lookup(SupportCard.REGISTRY_KEY);
-                if (opt.isPresent()) {
-                    lookup = opt.get();
-                }
-            }
+            lookup = ClientGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
         }
         if (lookup == null) return dummyStack.stream();
         final var lookupf = lookup;

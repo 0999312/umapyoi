@@ -239,6 +239,24 @@ public class UmapyoiRecipeProvider extends AbstractRecipeProvider {
                 .unlockedBy("has_item", hasItems(CostumePredicate.build(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "common_costume"))))
                 .save(consumer);
 
+        FinishedShapedCostumeRecipeBuilder.shaped(RecipeCategory.MISC, ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "kasamatsu_training_uniform"))
+                .pattern("WJW").pattern("PWP").pattern("PWP")
+                .define('W', Items.WHITE_WOOL).define('J', ItemRegistry.JEWEL.get()).define('P', Items.PURPLE_WOOL)
+                .unlockedBy("has_item", has(ItemRegistry.JEWEL.get()))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "meni_shuki_rush_sshu_black"))
+                .requires(CostumeIngredient.of(new RequestCostume(List.of(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "common_costume")), false)).toVanilla())
+                .requires(Tags.Items.DYES_GRAY).requires(ItemRegistry.JEWEL.get())
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "meni_shuki_rush_sshu_pink"))
+                .requires(CostumeIngredient.of(new RequestCostume(List.of(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "common_costume")), false)).toVanilla())
+                .requires(Tags.Items.DYES_PINK).requires(ItemRegistry.JEWEL.get())
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(ResourceLocation.fromNamespaceAndPath(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
+
         ItemStack makeDebut = ItemRegistry.UMA_RACE_TICKET.toStack(1);
         makeDebut.set(DataComponentsTypeRegistry.RACE_DATA, RaceRegistry.MAKE_DEBUT.location());
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, makeDebut).requires(Tags.Items.GEMS_EMERALD).requires(ItemRegistry.BLANK_TICKET)

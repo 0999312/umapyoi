@@ -23,6 +23,7 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaCostumeItem;
 import net.tracen.umapyoi.item.data.DataComponentsTypeRegistry;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
 import net.tracen.umapyoi.registry.cosmetics.CosmeticData;
 
 import java.util.*;
@@ -75,11 +76,7 @@ public class CostumeIngredient implements ICustomIngredient {
     public Stream<ItemStack> getItems() {
         HolderLookup<CosmeticData> lookup = null;
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var connection = Minecraft.getInstance().getConnection();
-            if (connection != null) {
-                var opt = connection.registryAccess().lookup(CosmeticData.REGISTRY_KEY);
-                if (opt.isPresent()) lookup = opt.get();
-            }
+            lookup = ClientGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
         }
         if (lookup == null) return items.stream().map(Item::getDefaultInstance);
         final var lookupf = lookup;
