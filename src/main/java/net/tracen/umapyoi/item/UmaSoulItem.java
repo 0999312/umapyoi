@@ -38,7 +38,11 @@ public class UmaSoulItem extends Item {
     }
 
     public static Stream<Reference<UmaData>> sortedUmaDataList(HolderLookup.Provider provider) {
-        return UmapyoiAPI.getUmaDataRegistry(provider).listElements().sorted(UmaSoulItem.COMPARATOR);
+        return sortedUmaDataList(UmapyoiAPI.getUmaDataRegistry(provider));
+    }
+
+    public static Stream<Reference<UmaData>> sortedUmaDataList(HolderLookup<UmaData> provider) {
+        return provider.listElements().sorted(UmaSoulItem.COMPARATOR);
     }
     
     @Override

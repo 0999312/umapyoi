@@ -44,7 +44,11 @@ public class SupportCardItem extends Item implements SupportContainer {
     }
 
     public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup.Provider provider) {
-        return UmapyoiAPI.getSupportCardRegistry(provider).listElements().sorted(SupportCardItem.COMPARATOR);
+        return sortedCardDataList(UmapyoiAPI.getSupportCardRegistry(provider));
+    }
+
+    public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup<SupportCard> provider) {
+        return provider.listElements().sorted(SupportCardItem.COMPARATOR);
     }
     
     @Override

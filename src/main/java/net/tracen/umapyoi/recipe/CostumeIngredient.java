@@ -17,6 +17,8 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaCostumeItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
+import net.tracen.umapyoi.registry.cosmetics.CosmeticData;
 
 import javax.annotation.CheckForNull;
 import java.util.Collections;
@@ -44,7 +46,7 @@ public class CostumeIngredient extends Ingredient {
     @Override
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = Minecraft.getInstance().getConnection().registryAccess();
+            var access = ClientGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
             return items.stream().flatMap(item -> UmaCostumeItem.sortedCosmeticDataList(access).map(
                     entry -> {
                         var result = item.getDefaultInstance();
@@ -81,6 +83,11 @@ public class CostumeIngredient extends Ingredient {
         }
         json.add("request", this.request.toJson());
         return json;
+    }
+
+    @Override
+    public IIngredientSerializer<? extends Ingredient> getSerializer() {
+        return Serializer.INSTANCE;
     }
 
     public static class Serializer implements IIngredientSerializer<CostumeIngredient> {

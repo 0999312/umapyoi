@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -13,6 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.tracen.umapyoi.advancements.trigger.TriggerRegistry;
 import net.tracen.umapyoi.block.BlockRegistry;
 import net.tracen.umapyoi.block.entity.BlockEntityRegistry;
@@ -68,7 +70,7 @@ public class Umapyoi {
         if (ModList.get().isLoaded("parcool")) {
             MinecraftForge.EVENT_BUS.register(Parcool.class);
         }
-        if (ModList.get().isLoaded("superbwarfare")) {
+        if (ModList.get().isLoaded("superbwarfare") && FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.register(SBWCompat.class);
         }
     }

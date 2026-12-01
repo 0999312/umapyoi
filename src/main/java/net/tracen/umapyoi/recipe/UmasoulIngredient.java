@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -25,6 +24,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaSoulItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 import net.tracen.umapyoi.utils.UmaSoulUtils;
 
@@ -66,7 +66,7 @@ public class UmasoulIngredient extends Ingredient {
     @Override
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = Minecraft.getInstance().getConnection().registryAccess();
+            var access = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
             ArrayList<ItemStack> result = new ArrayList<>();
             for (var item: items) {
                 UmaSoulItem.sortedUmaDataList(access)

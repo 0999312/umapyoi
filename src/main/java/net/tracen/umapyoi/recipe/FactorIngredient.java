@@ -74,12 +74,12 @@ public class FactorIngredient extends Ingredient {
 
     @Override
     public IIngredientSerializer<? extends Ingredient> getSerializer() {
-        return super.getSerializer();
+        return Serializer.INSTANCE;
     }
 
     @Override
     public boolean isSimple() {
-        return super.isSimple();
+        return false;
     }
 
     public static class Serializer implements IIngredientSerializer<FactorIngredient> {

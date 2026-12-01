@@ -17,6 +17,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.SupportCardItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
 import net.tracen.umapyoi.registry.training.card.SupportCard;
 
 import javax.annotation.CheckForNull;
@@ -53,7 +54,7 @@ public class SupportCardIngredient extends Ingredient {
     @Override
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = Minecraft.getInstance().getConnection().registryAccess();
+            var access = ClientGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
             ArrayList<ItemStack> result = new ArrayList<>();
             items.forEach(item ->
                 SupportCardItem.sortedCardDataList(access)
@@ -92,6 +93,11 @@ public class SupportCardIngredient extends Ingredient {
         }
         json.add("request", this.request.toJson());
         return json;
+    }
+
+    @Override
+    public IIngredientSerializer<? extends Ingredient> getSerializer() {
+        return Serializer.INSTANCE;
     }
 
     public static class Serializer implements IIngredientSerializer<SupportCardIngredient> {
