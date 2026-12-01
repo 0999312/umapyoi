@@ -1,6 +1,7 @@
 package net.tracen.umapyoi.client.screen;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.network.chat.Component;
@@ -59,8 +60,8 @@ public class FactorResearchScreen extends ItemCombinerScreen<FactorResearchMenu>
         pGuiGraphics.blit(BACKGROUND_TEXTURE, this.leftPos + 32, this.topPos + 20, 176, 21, 16, 16);
         if (listFactors.size() == 1) {
             UmaFactor factor = stackFirst.getFactor();
-            Component componentDesc = factor.getDescription(stackFirst).copy().withStyle(ChatFormatting.RESET);
-            Component componentDetailDesc = factor.getDescriptionDetail(stackFirst).copy().withStyle(ChatFormatting.RESET);
+            Component componentDesc = factor.getDescription(stackFirst, Minecraft.getInstance().getConnection().registryAccess()).copy().withStyle(ChatFormatting.RESET);
+            Component componentDetailDesc = factor.getDescriptionDetail(stackFirst, Minecraft.getInstance().getConnection().registryAccess()).copy().withStyle(ChatFormatting.RESET);
             FormattedCharSequence sequenceDesc;
             FormattedCharSequence sequenceDetailDesc;
             needTooltip = false;
@@ -102,14 +103,15 @@ public class FactorResearchScreen extends ItemCombinerScreen<FactorResearchMenu>
 
             List<UmaFactorStack> listFactors = FactorReport.getFactorStacks(this.menu.getSlot(1).getItem());
             ArrayList<Component> components = new ArrayList<>();
+            var holder = Minecraft.getInstance().getConnection().registryAccess();
             listFactors.stream().sorted(UmaFactorStack.UmaFactorStackComparator.INSTANCE).forEachOrdered(factor -> {
                 switch (factor.getFactor().getFactorType()) {
-                    case STATUS -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.BLUE));
-                    case UNIQUE -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.GREEN));
-                    case EXTRASTATUS -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.RED));
-                    default -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.GRAY));
+                    case STATUS -> components.add(factor.getDescription(holder).copy().withStyle(ChatFormatting.BLUE));
+                    case UNIQUE -> components.add(factor.getDescription(holder).copy().withStyle(ChatFormatting.GREEN));
+                    case EXTRASTATUS -> components.add(factor.getDescription(holder).copy().withStyle(ChatFormatting.RED));
+                    default -> components.add(factor.getDescription(holder).copy().withStyle(ChatFormatting.GRAY));
                 }
-                components.add(factor.getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+                components.add(factor.getDescriptionDetail(holder).copy().withStyle(ChatFormatting.DARK_GRAY));
             });
             pGuiGraphics.renderComponentTooltip(this.font, components, pX, pY);
         }

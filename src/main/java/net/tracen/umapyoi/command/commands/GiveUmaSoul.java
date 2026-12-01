@@ -287,7 +287,7 @@ public class GiveUmaSoul {
             ctx.getSource().sendFailure(Component.translatable("umapyoi.command.parse.unknown.umadata", uma));
             return 0;
         }
-        ItemStack umaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), uma, umaData).copy();
+        ItemStack umaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), uma, umaData, ctx.getSource().registryAccess()).copy();
 
         switch (growth) {
             case "RETIRED":
@@ -331,11 +331,12 @@ public class GiveUmaSoul {
             }
         }
 
+        var name = UmaSoulUtils.getTranslatedUmaName(umaSoul);
         if (!player.getInventory().add(umaSoul)) {
             player.drop(umaSoul, false);
         }
 
-        ctx.getSource().sendSuccess(() -> Component.translatable("umapyoi.command.give.success", player.getName(), UmaSoulUtils.getTranslatedUmaName(umaSoul)), true);
+        ctx.getSource().sendSuccess(() -> Component.translatable("umapyoi.command.give.success", player.getName(), name), true);
         return 1;
     }
 }

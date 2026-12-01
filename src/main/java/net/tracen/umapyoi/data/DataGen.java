@@ -41,85 +41,31 @@ public class DataGen {
     public static void dataGen(GatherDataEvent event) {
         DataGenerator dataGenerator = event.getGenerator();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
-        CompletableFuture<Provider> lookupProvider = event.getLookupProvider();
+        CompletableFuture<Provider> originalProvider = event.getLookupProvider();
 
         PackOutput packOutput = dataGenerator.getPackOutput();
+
+        final RegistrySetBuilder datapackBuilder = new RegistrySetBuilder()
+                .add(UmaData.REGISTRY_KEY, UmaDataRegistry::registerAll)
+                .add(SupportCard.REGISTRY_KEY, SupportCardRegistry::registerAll)
+                .add(CosmeticData.REGISTRY_KEY, CostumeDataRegistry::registerAll)
+                .add(Race.REGISTRY_KEY, RaceRegistry::registerAll)
+                .add(RaceField.REGISTRY_KEY, RaceFieldRegistry::registerAll)
+                .add(RaceTag.REGISTRY_KEY, RaceTagRegistry::registerAll);
+        DatapackBuiltinEntriesProvider builtinEntriesProvider = new DatapackBuiltinEntriesProvider(
+                packOutput, originalProvider, datapackBuilder, Set.of(Umapyoi.MODID)
+        ) {
+            @Override
+            public String getName() {
+                return "Umapyoi Data Registry";
+            }
+        };
+        var lookupProvider = dataGenerator.addProvider(event.includeServer(), builtinEntriesProvider).getRegistryProvider();
+
         dataGenerator.addProvider(event.includeClient(), new UmapyoiBlockStateProvider(packOutput, existingFileHelper));
         dataGenerator.addProvider(event.includeClient(), new UmapyoiItemModelProvider(packOutput, existingFileHelper));
-        dataGenerator.addProvider(event.includeClient(), new UmapyoiLangProvider(packOutput));
+        dataGenerator.addProvider(event.includeClient(), new UmapyoiLangProvider(packOutput, lookupProvider));
         dataGenerator.addProvider(event.includeClient(), new UmapyoiSoundDefinitionProvider(packOutput, existingFileHelper));
-
-        final RegistrySetBuilder umaDataBuilder = new RegistrySetBuilder().add(UmaData.REGISTRY_KEY,
-                UmaDataRegistry::registerAll);
-
-        final RegistrySetBuilder supportCardBuilder = new RegistrySetBuilder().add(SupportCard.REGISTRY_KEY,
-                SupportCardRegistry::registerAll);
-
-        final RegistrySetBuilder CostumeBuilder = new RegistrySetBuilder().add(CosmeticData.REGISTRY_KEY,
-                CostumeDataRegistry::registerAll);
-
-        final RegistrySetBuilder raceBuilder = new RegistrySetBuilder().add(Race.REGISTRY_KEY,
-                RaceRegistry::registerAll);
-
-        final RegistrySetBuilder raceFieldBuilder = new RegistrySetBuilder().add(RaceField.REGISTRY_KEY,
-                RaceFieldRegistry::registerAll);
-
-        final RegistrySetBuilder raceTagBuilder = new RegistrySetBuilder().add(RaceTag.REGISTRY_KEY,
-                RaceTagRegistry::registerAll);
-
-        dataGenerator.addProvider(event.includeServer(),
-                new DatapackBuiltinEntriesProvider(
-                		packOutput, 
-                		lookupProvider, 
-                		umaDataBuilder, Set.of(Umapyoi.MODID)) {
-                    
-                    @Override
-                    public String getName() {
-                        return "UmaData Registry";
-                    }
-
-                });
-        dataGenerator.addProvider(event.includeServer(), 
-                new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, supportCardBuilder, Set.of(Umapyoi.MODID)) {
-
-                    @Override
-                    public String getName() {
-                        return "SupportCard Registry";
-                    }
-                });
-
-        dataGenerator.addProvider(event.includeServer(),
-                new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, CostumeBuilder, Set.of(Umapyoi.MODID)) {
-
-                    @Override
-                    public String getName() {
-                        return "Costume Registry";
-                    }
-                });
-
-        dataGenerator.addProvider(event.includeServer(),
-                new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, raceBuilder, Set.of(Umapyoi.MODID)) {
-                    @Override
-                    public String getName() {
-                        return "Race Registry";
-                    }
-                });
-
-        dataGenerator.addProvider(event.includeServer(),
-                new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, raceFieldBuilder, Set.of(Umapyoi.MODID)) {
-                    @Override
-                    public String getName() {
-                        return "Race Field Registry";
-                    }
-                });
-
-        dataGenerator.addProvider(event.includeServer(),
-                new DatapackBuiltinEntriesProvider(packOutput, lookupProvider, raceTagBuilder, Set.of(Umapyoi.MODID)) {
-                    @Override
-                    public String getName() {
-                        return "Race Tag Registry";
-                    }
-                });
 
         UmapyoiBlockTagProvider blockTagProvider = new UmapyoiBlockTagProvider(packOutput, lookupProvider,
                 existingFileHelper);
@@ -128,9 +74,9 @@ public class DataGen {
                 blockTagProvider.contentsGetter(), existingFileHelper));
         dataGenerator.addProvider(event.includeServer(), DataGen.getLootTableProvider(packOutput, lookupProvider));
         dataGenerator.addProvider(event.includeServer(), new UmaDataTagProvider(packOutput,
-                lookupProvider.thenApply(r -> append(umaDataBuilder)), existingFileHelper));
+                lookupProvider.thenApply(r -> append(datapackBuilder)), existingFileHelper));
         dataGenerator.addProvider(event.includeServer(), new CosmeticDataTagProvider(packOutput,
-                lookupProvider.thenApply(r -> append(CostumeBuilder)), existingFileHelper));
+                lookupProvider.thenApply(r -> append(datapackBuilder)), existingFileHelper));
         dataGenerator.addProvider(event.includeServer(), new UmapyoiPOITagsProvider(packOutput, lookupProvider, existingFileHelper));
         dataGenerator.addProvider(event.includeServer(), new UmapyoiRecipeProvider(packOutput, lookupProvider));
 

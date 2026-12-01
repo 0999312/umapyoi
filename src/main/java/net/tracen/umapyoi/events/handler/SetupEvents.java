@@ -12,6 +12,7 @@ import net.tracen.umapyoi.registry.cosmetics.CosmeticData;
 import net.tracen.umapyoi.registry.races.Race;
 import net.tracen.umapyoi.registry.races.field.RaceField;
 import net.tracen.umapyoi.registry.races.tags.RaceTag;
+import net.tracen.umapyoi.registry.skills.DataUmaSkill;
 import net.tracen.umapyoi.registry.training.card.SupportCard;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 import top.theillusivec4.curios.api.CuriosCapability;
@@ -37,6 +38,7 @@ public class SetupEvents {
         event.dataPackRegistry(Race.REGISTRY_KEY, Race.CODEC, Race.CODEC);
         event.dataPackRegistry(RaceField.REGISTRY_KEY, RaceField.CODEC, RaceField.CODEC);
         event.dataPackRegistry(RaceTag.REGISTRY_KEY, RaceTag.CODEC, RaceTag.CODEC);
+        event.dataPackRegistry(DataUmaSkill.REGISTRY_KEY, DataUmaSkill.CODEC, DataUmaSkill.CODEC);
     }
 
 }

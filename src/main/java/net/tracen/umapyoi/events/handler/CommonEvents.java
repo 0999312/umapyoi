@@ -74,7 +74,7 @@ public class CommonEvents {
         UmaSkillUtils.syncActionPoint(umaSoul);
         umaSoul.update(DataComponentsTypeRegistry.UMADATA_EXTRA_STATUS, UmaDataExtraStatus.DEFAULT, 
         		data->new UmaDataExtraStatus(data.actionPoint(), data.extraActionPoint(), 
-        				ResultRankingUtils.generateRanking(umaSoul), data.motivation()));
+        				ResultRankingUtils.generateRanking(umaSoul, event.getProvider()), data.motivation()));
     }
 
     @SubscribeEvent
@@ -83,7 +83,7 @@ public class CommonEvents {
         UmaSkillUtils.syncActionPoint(umaSoul);
         umaSoul.update(DataComponentsTypeRegistry.UMADATA_EXTRA_STATUS, UmaDataExtraStatus.DEFAULT, 
         		data->new UmaDataExtraStatus(data.actionPoint(), data.extraActionPoint(), 
-        				ResultRankingUtils.generateRanking(umaSoul), data.motivation()));
+        				ResultRankingUtils.generateRanking(umaSoul, event.getProvider()), data.motivation()));
     }
     
     @SubscribeEvent
@@ -92,7 +92,7 @@ public class CommonEvents {
         UmaSkillUtils.syncActionPoint(umaSoul);
         umaSoul.update(DataComponentsTypeRegistry.UMADATA_EXTRA_STATUS, UmaDataExtraStatus.DEFAULT, 
         		data->new UmaDataExtraStatus(data.actionPoint(), data.extraActionPoint(), 
-        				ResultRankingUtils.generateRanking(umaSoul), data.motivation()));
+        				ResultRankingUtils.generateRanking(umaSoul, event.getProvider()), data.motivation()));
     }
 
     @SubscribeEvent

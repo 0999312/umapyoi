@@ -260,6 +260,23 @@
   "umadata.umapyoi.king_halo_cheer": "[洁白傲气的激励之服] 圣王光环",
   "umadata.umapyoi.sakura_bakushin_o_sports": "[赤热☆队长] 樱花爆进王",
 
+  "umadata.umapyoi.chrono_genesis": "创世驹",
+  "umadata.umapyoi.daring_tact": "谋勇兼备",
+  "umadata.umapyoi.eishin_flash_swim": "[Reines Plätschern] 荣进闪耀",
+  "umadata.umapyoi.forever_young": "青春永驻",
+  "umadata.umapyoi.gran_alegria": "放声欢呼",
+  "umadata.umapyoi.loves_only_you": "唯独爱你",
+  "umadata.umapyoi.mejiro_dober": "目白多伯",
+  "umadata.umapyoi.tosen_jordan": "东瀛佐敦",
+  "umadata.umapyoi.tsurumaru_tsuyoshi": "鹤丸钢志",
+
+  "umadata.umapyoi.fusaichi_pandora_swim": "[Snatchin' Hearts ♡] 房一潘多拉",
+  "umadata.umapyoi.ikuno_dictus": "生野狄杜斯",
+  "umadata.umapyoi.seiun_sky_swim": "[海滨反复无常的橘色] 青云天空",
+  "umadata.umapyoi.phalaenopsis": "蝴蝶兰",
+
+  "umadata.umapyoi.victoire_pisa": "比萨胜驹",
+
   "tooltip.umapyoi.umadata.name": "马娘姓名：%s",
   "tooltip.umapyoi.support_card.name": "支援卡：%s",
   "tooltip.umapyoi.supports": "支援项：",
@@ -350,6 +367,8 @@
   "item.umapyoi.kindergarten_uniform.name": "幼儿园服饰",
   "item.umapyoi.starting_future.name": "Starting Future",
   "item.umapyoi.kasamatsu_training_uniform.name": "笠松特雷森训练服",
+  "item.umapyoi.meni_shuki_rush_sshu_black.name": "超级稀饭♡全力冲击！",
+  "item.umapyoi.meni_shuki_rush_sshu_pink.name": "超级稀饭♡全力冲击！",
   
   "tooltip.umapyoi.umafactor.data": "拥有%s（等）总共%d个因子",
   "tooltip.umapyoi.uma_soul.ranking": "评级：%s",

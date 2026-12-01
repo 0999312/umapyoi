@@ -1,0 +1,22 @@
+{
+  "type": "umapyoi:shaped_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:common_costume",
+  "key": {
+    "I": {
+      "item": "minecraft:white_wool"
+    },
+    "J": {
+      "item": "umapyoi:jewel"
+    }
+  },
+  "pattern": [
+    "IJI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "umapyoi:blank_uma_soul"
+  }
+}

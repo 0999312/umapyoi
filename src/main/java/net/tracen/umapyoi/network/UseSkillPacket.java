@@ -54,7 +54,7 @@ public record UseSkillPacket(String message) implements CustomPacketPayload
 
                 if (!umaSoul.isEmpty()) {
                     ResourceLocation selectedSkillName = UmaSoulUtils.getSelectedSkill(umaSoul);
-                    UmaSkill selectedSkill = UmaSkillRegistry.REGISTRY.get(selectedSkillName);
+                    UmaSkill selectedSkill = UmaSkillRegistry.GLOBAL.get(player.registryAccess(), selectedSkillName);
                     if (selectedSkill == null) {
                         player.displayClientMessage(Component.translatable("umapyoi.unknown_skill"),
                                                     true
@@ -78,7 +78,7 @@ public record UseSkillPacket(String message) implements CustomPacketPayload
                         UmaSoulUtils.setActionPoint(umaSoul, ap - evt.getAp());
                         NeoForge.EVENT_BUS.post(
                                 new SkillEvent.ApplySkillEvent(
-                                        UmaSkillRegistry.REGISTRY.getKey(selectedSkill),
+                                        UmaSkillRegistry.GLOBAL.getKey(player.registryAccess(), selectedSkill),
                                         player.level(), player
                                 ));
                     }

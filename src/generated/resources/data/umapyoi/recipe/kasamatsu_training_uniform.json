@@ -1,0 +1,25 @@
+{
+  "type": "umapyoi:shaped_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:kasamatsu_training_uniform",
+  "key": {
+    "J": {
+      "item": "umapyoi:jewel"
+    },
+    "P": {
+      "item": "minecraft:purple_wool"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "pattern": [
+    "WJW",
+    "PWP",
+    "PWP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "umapyoi:blank_uma_soul"
+  }
+}

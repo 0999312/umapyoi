@@ -49,7 +49,7 @@ public class SkillOverlay implements LayeredDraw.Layer {
     }
 
     private void renderSkill(ItemStack soul, GuiGraphics guiGraphics, int x, int y) {
-        UmaSkill skill = UmaSkillRegistry.REGISTRY.get(UmaSoulUtils.getSelectedSkill(soul));
+        UmaSkill skill = UmaSkillRegistry.GLOBAL.get(Minecraft.getInstance().getConnection().registryAccess(), UmaSoulUtils.getSelectedSkill(soul));
         renderSkill(skill, minecraft.font, guiGraphics, x, y);
     }
 
@@ -61,7 +61,7 @@ public class SkillOverlay implements LayeredDraw.Layer {
                 case HEAL -> guiGraphics.blit(HUD, x + 3, y + 2, 32, 48, 16, 16, 128, 64);
                 case PASSIVE -> guiGraphics.blit(HUD, x + 3, y + 2, 48, 48, 16, 16, 128, 64);
             }
-            guiGraphics.drawString(font, skill.getDescription(), x + 22, y + 6, 0x794016);
+            guiGraphics.drawString(font, skill.getDescription(Minecraft.getInstance().getConnection().registryAccess()), x + 22, y + 6, 0x794016);
         } else {
             guiGraphics.blit(HUD, x, y, 0, 20, 96, 20, 128, 64);
         }

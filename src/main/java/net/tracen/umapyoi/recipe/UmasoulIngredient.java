@@ -24,6 +24,8 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.tracen.umapyoi.item.FadedUmaSoulItem;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaSoulItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
+import net.tracen.umapyoi.registry.training.card.SupportCard;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 
 import java.util.*;
@@ -46,6 +48,10 @@ public class UmasoulIngredient implements ICustomIngredient {
         dummyStack = items.stream().map(ItemStack::new).collect(Collectors.toSet());
     }
 
+    public static UmasoulIngredient of(RequestUma request, HolderGetter<UmaData> getter) {
+        return new UmasoulIngredient(Set.of(ItemRegistry.BLANK_UMA_SOUL.get()), request, getter);
+    }
+
     @Override
     public boolean test(ItemStack input) {
         if (input == null)
@@ -59,13 +65,7 @@ public class UmasoulIngredient implements ICustomIngredient {
         if (getter instanceof HolderLookup<UmaData> l) {
             lookup = l;
         } else if (FMLEnvironment.dist == Dist.CLIENT) {
-            Level level = Minecraft.getInstance().level;
-            if (level != null) {
-                var opt = level.registryAccess().lookup(UmaData.REGISTRY_KEY);
-                if (opt.isPresent()) {
-                    lookup = opt.get();
-                }
-            }
+            lookup = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
         }
         if (lookup == null) return dummyStack.stream();
         final var lookupf = lookup;

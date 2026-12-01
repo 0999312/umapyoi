@@ -11,6 +11,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder.Reference;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -40,7 +41,11 @@ public class SupportCardItem extends Item implements SupportContainer {
 	}
 
 	public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup.Provider provider) {
-		return UmapyoiAPI.getSupportCardRegistry(provider).listElements().sorted(SupportCardItem.COMPARATOR);
+		return sortedCardDataList(UmapyoiAPI.getSupportCardRegistry(provider));
+	}
+
+	public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup<SupportCard> getter) {
+		return getter.listElements().sorted(SupportCardItem.COMPARATOR);
 	}
 
 	@Override
@@ -75,7 +80,7 @@ public class SupportCardItem extends Item implements SupportContainer {
 		if (Screen.hasShiftDown() || !UmapyoiConfig.TOOLTIP_SWITCH.get()) {
 			tooltip.add(Component.translatable("tooltip.umapyoi.supports").withStyle(ChatFormatting.AQUA));
 			this.getSupports(context.level(), stack)
-					.forEach(support -> tooltip.add(support.getDescription().copy().withStyle(ChatFormatting.GRAY)));
+					.forEach(support -> tooltip.add(support.getDescription(context.registries()).copy().withStyle(ChatFormatting.GRAY)));
 		} else {
 			tooltip.add(Component.translatable("tooltip.umapyoi.support_card.press_shift_for_supports")
 					.withStyle(ChatFormatting.AQUA));

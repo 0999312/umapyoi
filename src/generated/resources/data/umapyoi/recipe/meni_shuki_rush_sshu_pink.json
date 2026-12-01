@@ -1,0 +1,26 @@
+{
+  "type": "umapyoi:shapeless_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:meni_shuki_rush_sshu_pink",
+  "ingredients": [
+    {
+      "type": "umapyoi:cosmetic",
+      "item": "umapyoi:uma_costume",
+      "request": {
+        "allows": [
+          "umapyoi:common_costume"
+        ]
+      }
+    },
+    {
+      "tag": "c:dyes/pink"
+    },
+    {
+      "item": "umapyoi:jewel"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "umapyoi:blank_uma_soul"
+  }
+}

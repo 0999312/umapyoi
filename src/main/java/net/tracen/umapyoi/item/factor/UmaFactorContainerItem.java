@@ -41,10 +41,10 @@ public class UmaFactorContainerItem extends Item {
 
             stackList.stream().sorted(UmaFactorStack.UmaFactorStackComparator.INSTANCE).forEach(factor -> {
                 switch (factor.getFactor().getFactorType()) {
-                case STATUS -> tooltipComponents.add(factor.getDescription().copy().withStyle(ChatFormatting.BLUE));
-                case UNIQUE -> tooltipComponents.add(factor.getDescription().copy().withStyle(ChatFormatting.GREEN));
-                case EXTRASTATUS -> tooltipComponents.add(factor.getDescription().copy().withStyle(ChatFormatting.RED));
-                default -> tooltipComponents.add(factor.getDescription().copy().withStyle(ChatFormatting.GRAY));
+                case STATUS -> tooltipComponents.add(factor.getDescription(context.registries()).copy().withStyle(ChatFormatting.BLUE));
+                case UNIQUE -> tooltipComponents.add(factor.getDescription(context.registries()).copy().withStyle(ChatFormatting.GREEN));
+                case EXTRASTATUS -> tooltipComponents.add(factor.getDescription(context.registries()).copy().withStyle(ChatFormatting.RED));
+                default -> tooltipComponents.add(factor.getDescription(context.registries()).copy().withStyle(ChatFormatting.GRAY));
                 }
             });
         } else {

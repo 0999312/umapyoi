@@ -3,6 +3,7 @@ package net.tracen.umapyoi.villager.itemlisting;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades.ItemListing;
@@ -24,10 +25,11 @@ public class SkillBooksItemListing implements ItemListing {
 
     @Override
     public MerchantOffer getOffer(Entity pTrader, RandomSource pRand) {
-        List<UmaSkill> list = UmaSkillRegistry.REGISTRY.stream().collect(Collectors.toList());
+        var provider = pTrader.registryAccess();
+        List<UmaSkill> list = UmaSkillRegistry.GLOBAL.values(provider).stream().toList();
         UmaSkill skill = list.get(pRand.nextInt(list.size()));
         int i = skill.getSkillLevel() * 2;
-        ItemStack itemstack = UmaSkillUtils.getSkillBook(skill);
+        ItemStack itemstack = UmaSkillUtils.getSkillBook(skill, provider);
         int j = 2 + pRand.nextInt(5 + i * 10) + 3 * i;
         if (j > 64) {
             j = 64;

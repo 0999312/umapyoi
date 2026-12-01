@@ -221,8 +221,8 @@ public class RetireRegisterMenu extends AbstractContainerMenu {
 
     public void createSkillFactors(ItemStack inputSoul, int ranking, List<UmaFactorStack> stackList) {
         UmaSoulUtils.getSkills(inputSoul).stream().skip(1).forEach(skillTag -> {
-            if (skillTag != null && UmaSkillRegistry.REGISTRY.containsKey(skillTag)) {
-                UmaSkill result = UmaSkillRegistry.REGISTRY.get(skillTag);
+            if (skillTag != null && UmaSkillRegistry.GLOBAL.containsKey(player.registryAccess(), skillTag)) {
+                UmaSkill result = UmaSkillRegistry.GLOBAL.get(player.registryAccess(), skillTag);
                 if(!result.isInheritable())
                 	return;
                 

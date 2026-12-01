@@ -6,6 +6,7 @@ import java.util.function.Predicate;
 
 import com.google.common.collect.Lists;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -54,7 +55,7 @@ public final class UmapyoiJEIRecipes {
         List<ItemStack> input = Lists.newArrayList();
         List<ItemStack> output = Lists.newArrayList(result);
         keys.stream().filter(key->registry.get(key).ranking() == ranking).forEach(key->{
-            var initUmaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), key, registry.get(key));
+            var initUmaSoul = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), key, registry.get(key), Minecraft.getInstance().getConnection().registryAccess());
             UmaSoulUtils.setPhysique(initUmaSoul, 5);
             input.add(initUmaSoul);
         });

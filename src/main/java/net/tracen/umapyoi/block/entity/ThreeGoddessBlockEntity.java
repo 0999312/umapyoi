@@ -160,14 +160,14 @@ public class ThreeGoddessBlockEntity extends SyncedBlockEntity implements MenuPr
         
         UmaData data = registry.getOptional(name).orElse(UmaData.DEFAULT_UMA);
 
-        ItemStack result = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), name, data)
+        ItemStack result = UmaSoulUtils.initUmaSoul(ItemRegistry.UMA_SOUL.get().getDefaultInstance(), name, data, this.getLevel().registryAccess())
                 .copy();
 
         if (!left.isEmpty() && !right.isEmpty()) {
             UmaFactorUtils.deserializeData(left.get(DataComponentsTypeRegistry.FACTOR_DATA))
-            .forEach(fac -> fac.applyFactor(result));
+            .forEach(fac -> fac.applyFactor(result, getLevel().registryAccess()));
             UmaFactorUtils.deserializeData(right.get(DataComponentsTypeRegistry.FACTOR_DATA))
-            .forEach(fac -> fac.applyFactor(result));
+            .forEach(fac -> fac.applyFactor(result, getLevel().registryAccess()));
         }
 
         return result;

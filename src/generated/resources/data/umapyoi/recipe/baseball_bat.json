@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "J": {
+      "item": "umapyoi:horseshoe_silver"
+    },
+    "L": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "  A",
+    "JA ",
+    "L  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "umapyoi:baseball_bat"
+  }
+}

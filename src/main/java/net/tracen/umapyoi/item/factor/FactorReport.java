@@ -28,14 +28,14 @@ public class FactorReport extends Item {
     public void appendHoverText(ItemStack pStack, TooltipContext context, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         super.appendHoverText(pStack, context, pTooltipComponents, pIsAdvanced);
         getFactorStacks(pStack).stream().forEach(factor -> {
-            pTooltipComponents.add(factor.getDescription().copy().withStyle(switch (factor.getFactor().getFactorType()) {
+            pTooltipComponents.add(factor.getDescription(context.registries()).copy().withStyle(switch (factor.getFactor().getFactorType()) {
                 case STATUS -> ChatFormatting.BLUE;
                 case UNIQUE -> ChatFormatting.GREEN;
                 case EXTRASTATUS -> ChatFormatting.RED;
                 default -> ChatFormatting.GRAY;
             }));
             if(pIsAdvanced.isAdvanced() || UmapyoiConfig.DISPLAY_DETAIL.get()) {
-            	pTooltipComponents.add(factor.getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+            	pTooltipComponents.add(factor.getDescriptionDetail(context.registries()).copy().withStyle(ChatFormatting.DARK_GRAY));
             }
         });
     }
