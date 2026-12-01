@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -13,6 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.tracen.umapyoi.advancements.trigger.TriggerRegistry;
 import net.tracen.umapyoi.block.BlockRegistry;
 import net.tracen.umapyoi.block.entity.BlockEntityRegistry;
@@ -23,9 +25,11 @@ import net.tracen.umapyoi.container.ContainerRegistry;
 import net.tracen.umapyoi.effect.MobEffectRegistry;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.loot.LootFunctionRegistry;
+import net.tracen.umapyoi.loot.conditions.ConditionRegistry;
 import net.tracen.umapyoi.network.NetPacketHandler;
 import net.tracen.umapyoi.recipe.RecipeSerializerRegistry;
 import net.tracen.umapyoi.registry.*;
+import net.tracen.umapyoi.registry.skills.dataactions.ActionRegistry;
 import net.tracen.umapyoi.villager.VillageRegistry;
 
 import org.slf4j.Logger;
@@ -58,13 +62,15 @@ public class Umapyoi {
         RecipeSerializerRegistry.RECIPE_SERIALIZER.register(modEventBus);
         CommandRegistry.ARGUMENT_TYPES.register(modEventBus);
         SoundRegistry.SOUNDS.register(modEventBus);
+        ActionRegistry.ACTIONS.register(modEventBus);
+        ConditionRegistry.LOOT_CONDITIONS.register(modEventBus);
         modEventBus.addListener(this::onEntityAttributeModification);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, UmapyoiConfig.COMMON_CONFIG);
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, UmapyoiConfig.CLIENT_CONFIG);
         if (ModList.get().isLoaded("parcool")) {
             MinecraftForge.EVENT_BUS.register(Parcool.class);
         }
-        if (ModList.get().isLoaded("superbwarfare")) {
+        if (ModList.get().isLoaded("superbwarfare") && FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.register(SBWCompat.class);
         }
     }

@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -25,6 +24,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaSoulItem;
+import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 import net.tracen.umapyoi.utils.UmaSoulUtils;
 
@@ -66,16 +66,15 @@ public class UmasoulIngredient extends Ingredient {
     @Override
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            Level level = Minecraft.getInstance().level;
-            if (level == null) return super.getItems();
+            var access = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
             ArrayList<ItemStack> result = new ArrayList<>();
             for (var item: items) {
-                UmaSoulItem.sortedUmaDataList(level.registryAccess())
+                UmaSoulItem.sortedUmaDataList(access)
                         .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
                         .filter(this.request::test)
                         .forEach(result::add);
             }
-            return result.toArray(new ItemStack[0]);
+            return result.toArray(ItemStack[]::new);
         }
         return super.getItems();
     }

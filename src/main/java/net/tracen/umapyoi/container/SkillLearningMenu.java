@@ -38,19 +38,20 @@ public class SkillLearningMenu extends ItemCombinerMenu {
     }
 
     private boolean hasResult() {
+        var lookup = player.level().registryAccess();
         ItemStack inputSoul = this.inputSlots.getItem(0);
         ItemStack inputSkill = this.inputSlots.getItem(1);
         if (isUmaSoul(inputSoul) && isSkillBook(inputSkill)) {
             ResourceLocation skillRL = ResourceLocation.tryParse(inputSkill.getOrCreateTag().getString("skill"));
-            if (UmaSkillRegistry.REGISTRY.get().containsKey(skillRL)) {
-                var upperSkill = UmaSkillRegistry.REGISTRY.get().getValue(skillRL).getUpperSkill();
+            if (UmaSkillRegistry.GLOBAL.containsKey(lookup, skillRL)) {
+                var upperSkill = UmaSkillRegistry.GLOBAL.get(lookup, skillRL).getUpperSkill();
                 if (upperSkill != null && UmaSkillUtils.hasLearnedSkill(inputSoul, upperSkill)) 
                     return false;
                 
-                if (!UmaSoulUtils.hasEmptySkillSlot(inputSoul) && UmaSkillUtils.getLowerSkillIndex(inputSkill, skillRL) == -1)
+                if (!UmaSoulUtils.hasEmptySkillSlot(inputSoul) && UmaSkillUtils.getLowerSkillIndex(inputSkill, skillRL, lookup) == -1)
                     return false;
 
-                UmaSkill skill = UmaSkillRegistry.REGISTRY.get().getValue(skillRL);
+                UmaSkill skill = UmaSkillRegistry.GLOBAL.get(lookup, skillRL);
                 boolean result = UmaSkillUtils.hasLearnedSkill(inputSoul, skillRL);
                 return UmaSoulUtils.getProperty(inputSoul)[UmaStatusUtils.StatusType.WISDOM.getId()] >= skill
                         .getRequiredWisdom() && !result;
@@ -68,7 +69,7 @@ public class SkillLearningMenu extends ItemCombinerMenu {
 
     private boolean isSkillBook(ItemStack stack) {
         if (stack.getItem()instanceof SkillBookItem skillbook) {
-            return skillbook.getSkill(stack) != null;
+            return skillbook.getSkill(stack, player.level().registryAccess()) != null;
         }
         return false;
     }
@@ -112,7 +113,8 @@ public class SkillLearningMenu extends ItemCombinerMenu {
         ItemStack result = this.inputSlots.getItem(0).copy();
         ItemStack supportItem = this.inputSlots.getItem(1).copy();
         if (supportItem.getItem()instanceof SkillBookItem skillBook) {
-            UmaSkillUtils.learnSkill(result, UmaSkillRegistry.REGISTRY.get().getKey(skillBook.getSkill(supportItem)));
+            var provider = player.level().registryAccess();
+            UmaSkillUtils.learnSkill(result, UmaSkillRegistry.GLOBAL.getKey(provider, skillBook.getSkill(supportItem, player.level().registryAccess())), provider);
         }
         return result;
     }

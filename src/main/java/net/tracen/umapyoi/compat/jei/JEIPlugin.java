@@ -8,12 +8,14 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.crafting.DifferenceIngredient;
 import net.tracen.umapyoi.Umapyoi;
 import net.tracen.umapyoi.compat.jei.category.JEIDisassemblyCategory;
 import net.tracen.umapyoi.compat.jei.category.JEIGachaCategory;
+import net.tracen.umapyoi.compat.jei.interpreter.*;
 import net.tracen.umapyoi.compat.jei.recipes.JEISimpleRecipe;
 import net.tracen.umapyoi.compat.jei.recipes.UmapyoiJEIRecipes;
 import net.tracen.umapyoi.data.tag.UmapyoiItemTags;
@@ -95,5 +97,17 @@ public class JEIPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return PLUGIN_ID;
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(ItemRegistry.UMA_SOUL.get(), new SoulInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.BLANK_UMA_SOUL.get(), new SoulInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.UMA_FACTOR_ITEM.get(), new FactorInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.SUPPORT_CARD.get(), new CardInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.UMA_RACE_TICKET.get(), new RaceInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.UMA_COSTUME.get(), new CostumeInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.FACTOR_SHARD.get(), new FactorShardInterpreter());
+        registration.registerSubtypeInterpreter(ItemRegistry.SKILL_BOOK.get(), new SkillBookInterpreter());
     }
 }

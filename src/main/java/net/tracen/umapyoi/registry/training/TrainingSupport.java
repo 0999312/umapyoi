@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -26,6 +27,10 @@ public class TrainingSupport{
     public TrainingSupport() {
     }
 
+    public boolean applySupport(ItemStack soul, RandomSource rand, SupportStack stack, HolderLookup.Provider provider) {
+        return applySupport(soul, rand, stack);
+    }
+
     public boolean applySupport(ItemStack soul, RandomSource rand, SupportStack stack) {
         return true;
     }
@@ -36,6 +41,10 @@ public class TrainingSupport{
 
     public Component getDescription() {
         return Component.translatable(this.getDescriptionId());
+    }
+
+    public Component getDescription(SupportStack stack, HolderLookup.Provider provider) {
+        return this.getDescription(stack);
     }
 
     public Component getDescription(SupportStack stack) {

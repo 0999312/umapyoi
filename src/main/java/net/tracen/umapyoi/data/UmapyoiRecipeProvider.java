@@ -1,6 +1,7 @@
 package net.tracen.umapyoi.data;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -19,8 +20,15 @@ import net.tracen.umapyoi.Umapyoi;
 import net.tracen.umapyoi.block.BlockRegistry;
 import net.tracen.umapyoi.data.tag.UmapyoiItemTags;
 import net.tracen.umapyoi.item.ItemRegistry;
+import net.tracen.umapyoi.recipe.*;
+import net.tracen.umapyoi.recipe.finished.FinishedShapedCostumeRecipeBuilder;
+import net.tracen.umapyoi.recipe.finished.FinishedShapelessCostumeRecipeBuilder;
 import net.tracen.umapyoi.recipe.finished.FinishedShapelessRaceTicketRecipe;
+import net.tracen.umapyoi.recipe.predicates.CostumePredicate;
 import net.tracen.umapyoi.registry.races.RaceRegistry;
+import net.tracen.umapyoi.utils.GachaRanking;
+
+import static net.minecraft.advancements.critereon.InventoryChangeTrigger.TriggerInstance.hasItems;
 
 public class UmapyoiRecipeProvider extends AbstractRecipeProvider {
 
@@ -152,12 +160,12 @@ public class UmapyoiRecipeProvider extends AbstractRecipeProvider {
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockRegistry.FACTOR_RESEARCH_TABLE.get()).pattern("BJF")
                         .pattern("SSS").define('B', Items.BOOK).define('J', ItemRegistry.JEWEL.get())
-                        .define('F', ItemRegistry.UMA_FACTOR_ITEM.get()).define('S', Tags.Items.STONE)
+                        .define('F', FactorIngredient.of()).define('S', Tags.Items.STONE)
                 .unlockedBy("has_item", has(ItemRegistry.JEWEL.get())).save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockRegistry.FACTOR_DECOMPOSE_TABLE.get()).pattern("PJF")
                 .pattern("SSS").define('P', Items.PAPER).define('J', ItemRegistry.JEWEL.get())
-                .define('F', ItemRegistry.UMA_FACTOR_ITEM.get()).define('S', Tags.Items.STONE)
+                .define('F', FactorIngredient.of()).define('S', Tags.Items.STONE)
                 .unlockedBy("has_item", has(ItemRegistry.JEWEL.get())).save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockRegistry.RACE_REGISTER_BLOCK.get()).pattern("ITI")
@@ -224,6 +232,41 @@ public class UmapyoiRecipeProvider extends AbstractRecipeProvider {
                 .requires(Tags.Items.CROPS_CARROT).requires(Tags.Items.CROPS_WHEAT).requires(Tags.Items.EGGS)
                 .requires(UmapyoiItemTags.SUGAR).requires(UmapyoiItemTags.SUGAR).requires(UmapyoiItemTags.MILK)
                 .unlockedBy("has_item", has(Tags.Items.CROPS_CARROT)).save(consumer);
+
+        FinishedShapedCostumeRecipeBuilder.shaped(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "common_costume"))
+                .pattern("IJI").pattern("III").pattern(" I ")
+                .define('I', Items.WHITE_WOOL).define('J', ItemRegistry.JEWEL.get())
+                .unlockedBy("has_item", has(ItemRegistry.JEWEL.get()))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "kindergarten_uniform"))
+                .requires(Tags.Items.DYES_CYAN).requires(CostumeIngredient.of(new RequestCostume(List.of(new ResourceLocation(Umapyoi.MODID, "common_costume")), false)))
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(new ResourceLocation(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "starting_future"))
+                .requires(UmasoulIngredient.of(new RequestUma(Optional.empty(), Optional.empty(), List.of(GachaRanking.R))))
+                .requires(CostumeIngredient.of(new RequestCostume(List.of(new ResourceLocation(Umapyoi.MODID, "common_costume")), false)))
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(new ResourceLocation(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
+
+        FinishedShapedCostumeRecipeBuilder.shaped(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "kasamatsu_training_uniform"))
+                .pattern("WJW").pattern("PWP").pattern("PWP")
+                .define('W', Items.WHITE_WOOL).define('J', ItemRegistry.JEWEL.get()).define('P', Items.PURPLE_WOOL)
+                .unlockedBy("has_item", has(ItemRegistry.JEWEL.get()))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "meni_shuki_rush_sshu_black"))
+                .requires(CostumeIngredient.of(new RequestCostume(List.of(new ResourceLocation(Umapyoi.MODID, "common_costume")), false)))
+                .requires(Tags.Items.DYES_GRAY).requires(ItemRegistry.JEWEL.get())
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(new ResourceLocation(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
+
+        FinishedShapelessCostumeRecipeBuilder.shapeless(RecipeCategory.MISC, new ResourceLocation(Umapyoi.MODID, "meni_shuki_rush_sshu_pink"))
+                .requires(CostumeIngredient.of(new RequestCostume(List.of(new ResourceLocation(Umapyoi.MODID, "common_costume")), false)))
+                .requires(Tags.Items.DYES_PINK).requires(ItemRegistry.JEWEL.get())
+                .unlockedBy("has_item", hasItems(CostumePredicate.build(new ResourceLocation(Umapyoi.MODID, "common_costume"))))
+                .save(consumer);
 
         consumer.accept(new FinishedShapelessRaceTicketRecipe(new ResourceLocation(Umapyoi.MODID, "craft_make_debut"),
                 List.of(Ingredient.of(Tags.Items.GEMS_EMERALD), Ingredient.of(ItemRegistry.BLANK_TICKET.get())), RaceRegistry.MAKE_DEBUT.location()));

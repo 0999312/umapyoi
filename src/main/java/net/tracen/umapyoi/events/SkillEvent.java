@@ -1,5 +1,6 @@
 package net.tracen.umapyoi.events;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -11,9 +12,11 @@ import net.tracen.umapyoi.registry.skills.UmaSkill;
 
 public abstract class SkillEvent extends Event {
     private final ResourceLocation skill;
+    private final HolderLookup.Provider provider;
 
-    public SkillEvent(ResourceLocation skill) {
+    public SkillEvent(HolderLookup.Provider provider, ResourceLocation skill) {
         this.skill = skill;
+        this.provider = provider;
     }
 
     public ResourceLocation getSkillResourceLocation() {
@@ -21,19 +24,23 @@ public abstract class SkillEvent extends Event {
     }
 
     public UmaSkill getSkill() {
-        return UmaSkillRegistry.REGISTRY.get().getValue(getSkillResourceLocation());
+        return UmaSkillRegistry.GLOBAL.get(provider, getSkillResourceLocation());
     }
 
     public static class LearnSkillEvent extends SkillEvent {
     	private final ItemStack umasoul;
-        public LearnSkillEvent(ResourceLocation skill, ItemStack umasoul) {
-            super(skill);
+        public LearnSkillEvent(HolderLookup.Provider provider, ResourceLocation skill, ItemStack umasoul) {
+            super(provider, skill);
             this.umasoul = umasoul;
         }
         
 		public ItemStack getUmaSoul() {
 			return umasoul;
 		}
+    }
+
+    public HolderLookup.Provider holder() {
+        return this.provider;
     }
 
     @Cancelable
@@ -43,16 +50,10 @@ public abstract class SkillEvent extends Event {
         private int ap;
 
         public UseSkillEvent(ResourceLocation skill, Level level, Player user, int ap) {
-            super(skill);
+            super(level.registryAccess(), skill);
             this.level = level;
             this.user = user;
             this.ap = ap;
-        }
-
-        // Left for old api capabilities. DO NOT USE.
-        @Deprecated
-        public UseSkillEvent(ResourceLocation skill, Level level, Player user) {
-            this(skill, level, user, UmaSkillRegistry.REGISTRY.get().getValue(skill).getActionPoint());
         }
 
         public Level getLevel() {
@@ -77,7 +78,7 @@ public abstract class SkillEvent extends Event {
         private final Player user;
 
         public ApplySkillEvent(ResourceLocation skill, Level level, Player user) {
-            super(skill);
+            super(level.registryAccess(), skill);
             this.level = level;
             this.user = user;
         }

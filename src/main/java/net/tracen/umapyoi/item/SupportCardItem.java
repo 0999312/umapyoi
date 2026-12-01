@@ -44,7 +44,11 @@ public class SupportCardItem extends Item implements SupportContainer {
     }
 
     public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup.Provider provider) {
-        return UmapyoiAPI.getSupportCardRegistry(provider).listElements().sorted(SupportCardItem.COMPARATOR);
+        return sortedCardDataList(UmapyoiAPI.getSupportCardRegistry(provider));
+    }
+
+    public static Stream<Reference<SupportCard>> sortedCardDataList(HolderLookup<SupportCard> provider) {
+        return provider.listElements().sorted(SupportCardItem.COMPARATOR);
     }
     
     @Override
@@ -99,7 +103,7 @@ public class SupportCardItem extends Item implements SupportContainer {
         if (Screen.hasShiftDown() || !UmapyoiConfig.TOOLTIP_SWITCH.get()) {
             tooltip.add(Component.translatable("tooltip.umapyoi.supports").withStyle(ChatFormatting.AQUA));
             this.getSupports(level, stack)
-                    .forEach(support -> tooltip.add(support.getDescription().copy().withStyle(ChatFormatting.GRAY)));
+                    .forEach(support -> tooltip.add(support.getDescription(level.registryAccess()).copy().withStyle(ChatFormatting.GRAY)));
         } else {
             tooltip.add(Component.translatable("tooltip.umapyoi.support_card.press_shift_for_supports")
                     .withStyle(ChatFormatting.AQUA));

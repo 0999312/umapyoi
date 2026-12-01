@@ -1,6 +1,7 @@
 package net.tracen.umapyoi.item.factor;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.annotation.Nullable;
 
@@ -40,14 +41,15 @@ public class UmaFactorContainerItem extends Item {
             List<UmaFactorStack> stackList = UmaFactorUtils.deserializeNBT(tag);
 
             stackList.stream().sorted(UmaFactorStack.UmaFactorStackComparator.INSTANCE).forEach(factor -> {
+                var lookup = Optional.ofNullable(worldIn).map(Level::registryAccess).orElse(null);
                 switch (factor.getFactor().getFactorType()) {
-                case STATUS -> tooltip.add(factor.getDescription().copy().withStyle(ChatFormatting.BLUE));
-                case UNIQUE -> tooltip.add(factor.getDescription().copy().withStyle(ChatFormatting.GREEN));
-                case EXTRASTATUS -> tooltip.add(factor.getDescription().copy().withStyle(ChatFormatting.RED));
-                default -> tooltip.add(factor.getDescription().copy().withStyle(ChatFormatting.GRAY));
+                case STATUS -> tooltip.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.BLUE));
+                case UNIQUE -> tooltip.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.GREEN));
+                case EXTRASTATUS -> tooltip.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.RED));
+                default -> tooltip.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.GRAY));
                 }
                 if(flagIn.isAdvanced() || UmapyoiConfig.DISPLAY_DETAIL.get()) {
-                	tooltip.add(factor.getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+                	tooltip.add(factor.getDescriptionDetail(lookup).copy().withStyle(ChatFormatting.DARK_GRAY));
                 }
             });
         } else {

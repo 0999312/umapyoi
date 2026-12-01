@@ -214,8 +214,9 @@ public class RetireRegisterMenu extends AbstractContainerMenu {
         UmaSoulUtils.getSkills(inputSoul).stream().skip(1).forEach(skillTag -> {
         	var name = skillTag.getAsString();
         	ResourceLocation skill = ResourceLocation.tryParse(name);
-            if (skill != null && UmaSkillRegistry.REGISTRY.get().containsKey(skill)) {
-                UmaSkill result = UmaSkillRegistry.REGISTRY.get().getValue(skill);
+            var lookup = player.level().registryAccess();
+            if (skill != null && UmaSkillRegistry.GLOBAL.containsKey(lookup, skill)) {
+                UmaSkill result = UmaSkillRegistry.GLOBAL.get(lookup, skill);
                 if(!result.isInheritable())
                 	return;
                 

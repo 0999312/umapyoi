@@ -1,10 +1,12 @@
 package net.tracen.umapyoi.data;
 
 import java.time.Month;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 import cn.mcmod_mmf.mmlib.data.AbstractLangProvider;
 import net.minecraft.Util;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -29,9 +31,11 @@ import net.tracen.umapyoi.registry.umadata.UmaData;
 import org.apache.commons.lang3.StringUtils;
 
 public class UmapyoiLangProvider extends AbstractLangProvider {
+    private final CompletableFuture<HolderLookup.Provider> lookupProvider;
 
-    public UmapyoiLangProvider(PackOutput gen) {
+    public UmapyoiLangProvider(PackOutput gen, CompletableFuture<HolderLookup.Provider> provider) {
         super(gen, Umapyoi.MODID, "en_us");
+        this.lookupProvider = provider;
     }
 
     @Override
@@ -61,6 +65,8 @@ public class UmapyoiLangProvider extends AbstractLangProvider {
         addCostume(CostumeDataRegistry.STARTING_FUTURE, "Starting Future Costume");
         addCostume(CostumeDataRegistry.KINDERGARTEN_UNIFORM, "Kindergarten Uniform");
         addCostume(CostumeDataRegistry.KASAMATSU_TRAINING_UNIFORM, "Kasamatsu Tracen Training Uniform");
+        addCostume(CostumeDataRegistry.MENI_SHUKI_RUSH_SSHU_BLACK, "Super Suki♡Shuki Rush!");
+        addCostume(CostumeDataRegistry.MENI_SHUKI_RUSH_SSHU_PINK, "Super Suki♡Shuki Rush!");
 
         add(ItemRegistry.SPEED_LOW_ITEM.get(), "Speed Notepad");
         add(ItemRegistry.SPEED_MID_ITEM.get(), "Speed Writings");
@@ -616,9 +622,26 @@ public class UmapyoiLangProvider extends AbstractLangProvider {
         
         addUma(UmaDataRegistry.INES_FUJIN, "Ines Fujin");
 
+        addUma(UmaDataRegistry.CHRONO_GENESIS, "Chrono Genesis");
+        addUma(UmaDataRegistry.DARING_TACT, "Daring Tact");
+        addUma(UmaDataRegistry.EISHIN_FLASH_SWIM, "[Reines Plätschern] Eishin Flash");
+        addUma(UmaDataRegistry.FOREVER_YOUNG, "Forever Young");
+        addUma(UmaDataRegistry.GRAN_ALEGRIA, "Gran Alegria");
+        addUma(UmaDataRegistry.LOVES_ONLY_YOU, "Loves Only You");
+        addUma(UmaDataRegistry.MEJIRO_DOBER, "Mejiro Dober");
+        addUma(UmaDataRegistry.TOSEN_JORDAN, "Tosen Jordan");
+        addUma(UmaDataRegistry.TSURUMARU_TSUYOSHI, "Tsurumaru Tsuyoshi");
+        addUma(UmaDataRegistry.WINNING_TICKET, "Winning Ticket");
+
+        addUma(UmaDataRegistry.FUSAICHI_PANDORA_SWIM, "[Snatchin' Hearts ♡] Fusaichi Pandora");
+        addUma(UmaDataRegistry.IKUNO_DICTUS, "Ikuno Dictus");
+        addUma(UmaDataRegistry.SEIUN_SKY_SWIM, "[Whimsical Orange of the Shore] Seiun Sky");
+        addUma(UmaDataRegistry.PHALAENOPSIS, "Phalaenopsis");
+
+        addUma(UmaDataRegistry.VICTOIRE_PISA, "Victoire Pisa");
+
         add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "super_creek")), "Super Creek");
 
-        add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "winning_ticket")), "Winning Ticket");
         add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "orfevre")), "Orfevre");
 
         add(Util.makeDescriptionId("umadata", new ResourceLocation(Umapyoi.MODID, "kiryuuin_aoi")), "Kiryuuin Aoi");
@@ -1085,11 +1108,11 @@ public class UmapyoiLangProvider extends AbstractLangProvider {
     }
 
     private void addSkill(UmaSkill key, String name) {
-        add(key.getDescriptionId(), name);
+        add(key.getDescriptionId(lookupProvider.join()), name);
     }
 
     private void addSkillDetail(UmaSkill key, String name) {
-        add(key.getDetailDescriptionId(), name);
+        add(key.getDetailDescriptionId(lookupProvider.join()), name);
     }
 
     private void addFactor(UmaFactor key, String name) {

@@ -41,8 +41,9 @@ public class UseSkillPacket {
             ItemStack umaSoul = UmapyoiAPI.getUmaSoul(player);
 
             if (!umaSoul.isEmpty()) {
+                var lookup = player.level().registryAccess();
                 ResourceLocation selectedSkillName = UmaSoulUtils.getSelectedSkill(umaSoul);
-                UmaSkill selectedSkill = UmaSkillRegistry.REGISTRY.get().getValue(selectedSkillName);
+                UmaSkill selectedSkill = UmaSkillRegistry.GLOBAL.get(lookup, selectedSkillName);
                 if (selectedSkill == null) {
                     player.displayClientMessage(Component.translatable("umapyoi.unknown_skill"), true);
                     return;
@@ -59,7 +60,7 @@ public class UseSkillPacket {
                     selectedSkill.applySkill(player.level(), player);
                     UmaSoulUtils.setActionPoint(umaSoul, ap - apNeeded);
                     MinecraftForge.EVENT_BUS.post(
-                            new SkillEvent.ApplySkillEvent(UmaSkillRegistry.REGISTRY.get().getKey(selectedSkill), player.level(), player));
+                            new SkillEvent.ApplySkillEvent(UmaSkillRegistry.GLOBAL.getKey(lookup, selectedSkill), player.level(), player));
                 } else {
                     player.displayClientMessage(Component.translatable("umapyoi.not_enough_ap"), true);
                 }

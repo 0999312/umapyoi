@@ -1,0 +1,28 @@
+{
+  "type": "umapyoi:shapeless_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:starting_future",
+  "ingredients": [
+    {
+      "type": "umapyoi:umasoul",
+      "item": "umapyoi:blank_uma_soul",
+      "request": {
+        "ranking": [
+          "r"
+        ]
+      }
+    },
+    {
+      "type": "umapyoi:cosmetic",
+      "item": "umapyoi:uma_costume",
+      "request": {
+        "allows": [
+          "umapyoi:common_costume"
+        ]
+      }
+    }
+  ],
+  "result": {
+    "item": "umapyoi:uma_costume"
+  }
+}

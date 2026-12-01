@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -67,16 +68,16 @@ public class SupportStack {
         }
     }
 
-    public boolean applySupport(ItemStack soul, RandomSource rand) {
-        if (!MinecraftForge.EVENT_BUS.post(new ApplyTrainingSupportEvent.Pre(this, soul))) {
-            boolean result = this.getFactor().applySupport(soul, rand, this);
-            return result && !MinecraftForge.EVENT_BUS.post(new ApplyTrainingSupportEvent.Post(this, soul));
+    public boolean applySupport(ItemStack soul, RandomSource rand, HolderLookup.Provider provider) {
+        if (!MinecraftForge.EVENT_BUS.post(new ApplyTrainingSupportEvent.Pre(this, soul, provider))) {
+            boolean result = this.getFactor().applySupport(soul, rand, this, provider);
+            return result && !MinecraftForge.EVENT_BUS.post(new ApplyTrainingSupportEvent.Post(this, soul, provider));
         } else
             return false;
     }
 
-    public Component getDescription() {
-        return this.getFactor().getDescription(this);
+    public Component getDescription(HolderLookup.Provider provider) {
+        return this.getFactor().getDescription(this, provider);
     }
 
     @Override

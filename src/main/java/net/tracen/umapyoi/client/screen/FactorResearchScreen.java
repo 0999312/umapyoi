@@ -1,12 +1,14 @@
 package net.tracen.umapyoi.client.screen;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.Level;
 import net.tracen.umapyoi.Umapyoi;
 import net.tracen.umapyoi.container.FactorResearchMenu;
 import net.tracen.umapyoi.item.factor.FactorReport;
@@ -15,6 +17,7 @@ import net.tracen.umapyoi.registry.factors.UmaFactorStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class FactorResearchScreen extends ItemCombinerScreen<FactorResearchMenu> {
     private static final ResourceLocation BACKGROUND_TEXTURE = new ResourceLocation(Umapyoi.MODID,
@@ -59,8 +62,8 @@ public class FactorResearchScreen extends ItemCombinerScreen<FactorResearchMenu>
         pGuiGraphics.blit(BACKGROUND_TEXTURE, this.leftPos + 32, this.topPos + 20, 176, 21, 16, 16);
         if (listFactors.size() == 1) {
             UmaFactor factor = stackFirst.getFactor();
-            Component componentDesc = factor.getDescription(stackFirst).copy().withStyle(ChatFormatting.RESET);
-            Component componentDetailDesc = factor.getDescriptionDetail(stackFirst).copy().withStyle(ChatFormatting.RESET);
+            Component componentDesc = factor.getDescription(stackFirst, Minecraft.getInstance().getConnection().registryAccess()).copy().withStyle(ChatFormatting.RESET);
+            Component componentDetailDesc = factor.getDescriptionDetail(stackFirst, Minecraft.getInstance().getConnection().registryAccess()).copy().withStyle(ChatFormatting.RESET);
             FormattedCharSequence sequenceDesc;
             FormattedCharSequence sequenceDetailDesc;
             needTooltip = false;
@@ -102,14 +105,15 @@ public class FactorResearchScreen extends ItemCombinerScreen<FactorResearchMenu>
 
             List<UmaFactorStack> listFactors = FactorReport.getFactorStacks(this.menu.getSlot(1).getItem());
             ArrayList<Component> components = new ArrayList<>();
+            var lookup = Minecraft.getInstance().getConnection().registryAccess();
             listFactors.stream().sorted(UmaFactorStack.UmaFactorStackComparator.INSTANCE).forEachOrdered(factor -> {
                 switch (factor.getFactor().getFactorType()) {
-                    case STATUS -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.BLUE));
-                    case UNIQUE -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.GREEN));
-                    case EXTRASTATUS -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.RED));
-                    default -> components.add(factor.getDescription().copy().withStyle(ChatFormatting.GRAY));
+                    case STATUS -> components.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.BLUE));
+                    case UNIQUE -> components.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.GREEN));
+                    case EXTRASTATUS -> components.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.RED));
+                    default -> components.add(factor.getDescription(lookup).copy().withStyle(ChatFormatting.GRAY));
                 }
-                components.add(factor.getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+                components.add(factor.getDescriptionDetail(lookup).copy().withStyle(ChatFormatting.DARK_GRAY));
             });
             pGuiGraphics.renderComponentTooltip(this.font, components, pX, pY);
         }
