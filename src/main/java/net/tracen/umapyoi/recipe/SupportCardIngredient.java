@@ -55,6 +55,7 @@ public class SupportCardIngredient extends Ingredient {
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             var access = ClientGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
+            if(access == null) return super.getItems();
             ArrayList<ItemStack> result = new ArrayList<>();
             items.forEach(item ->
                 SupportCardItem.sortedCardDataList(access)

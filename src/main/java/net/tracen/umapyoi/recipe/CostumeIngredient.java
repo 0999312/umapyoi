@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -47,6 +46,7 @@ public class CostumeIngredient extends Ingredient {
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             var access = ClientGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
+            if(access == null) return super.getItems();
             return items.stream().flatMap(item -> UmaCostumeItem.sortedCosmeticDataList(access).map(
                     entry -> {
                         var result = item.getDefaultInstance();

@@ -67,6 +67,7 @@ public class UmasoulIngredient extends Ingredient {
     public ItemStack[] getItems() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             var access = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
+            if(access == null) return super.getItems();
             ArrayList<ItemStack> result = new ArrayList<>();
             for (var item: items) {
                 UmaSoulItem.sortedUmaDataList(access)
