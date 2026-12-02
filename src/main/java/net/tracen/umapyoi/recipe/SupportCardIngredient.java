@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -18,7 +19,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.SupportCardItem;
 import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
+import net.tracen.umapyoi.recipe.preview.GenericGetHolderLookup;
 import net.tracen.umapyoi.registry.training.card.SupportCard;
+import net.tracen.umapyoi.registry.umadata.UmaData;
 
 import javax.annotation.CheckForNull;
 import java.util.ArrayList;
@@ -53,19 +56,23 @@ public class SupportCardIngredient extends Ingredient {
 
     @Override
     public ItemStack[] getItems() {
+        HolderLookup<SupportCard> access = null;
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = ClientGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
-            if(access == null) return super.getItems();
-            ArrayList<ItemStack> result = new ArrayList<>();
-            items.forEach(item ->
-                SupportCardItem.sortedCardDataList(access)
-                        .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
-                        .filter(request::test)
-                        .forEach(result::add)
-            );
-            return result.toArray(ItemStack[]::new);
+            access = ClientGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
         }
-        return super.getItems();
+        if (access == null) {
+            access = GenericGetHolderLookup.getHolderLookup(SupportCard.REGISTRY_KEY);
+        }
+        if(access == null) return super.getItems();
+        ArrayList<ItemStack> result = new ArrayList<>();
+        HolderLookup<SupportCard> finalAccess = access;
+        items.forEach(item ->
+            SupportCardItem.sortedCardDataList(finalAccess)
+                    .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
+                    .filter(request::test)
+                    .forEach(result::add)
+        );
+        return result.toArray(ItemStack[]::new);
     }
 
     @Override

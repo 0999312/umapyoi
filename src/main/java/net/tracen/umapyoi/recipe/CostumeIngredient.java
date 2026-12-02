@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -17,7 +18,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaCostumeItem;
 import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
+import net.tracen.umapyoi.recipe.preview.GenericGetHolderLookup;
 import net.tracen.umapyoi.registry.cosmetics.CosmeticData;
+import net.tracen.umapyoi.registry.umadata.UmaData;
 
 import javax.annotation.CheckForNull;
 import java.util.Collections;
@@ -44,18 +47,22 @@ public class CostumeIngredient extends Ingredient {
 
     @Override
     public ItemStack[] getItems() {
+        HolderLookup<CosmeticData> access = null;
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = ClientGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
-            if(access == null) return super.getItems();
-            return items.stream().flatMap(item -> UmaCostumeItem.sortedCosmeticDataList(access).map(
-                    entry -> {
-                        var result = item.getDefaultInstance();
-                        result.getOrCreateTag().putString("cosmetic", entry.key().location().toString());
-                        return result;
-                    }
-            )).filter(request::test).toArray(ItemStack[]::new);
+            access = ClientGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
         }
-        return super.getItems();
+        if (access == null) {
+            access = GenericGetHolderLookup.getHolderLookup(CosmeticData.REGISTRY_KEY);
+        }
+        if(access == null) return super.getItems();
+        HolderLookup<CosmeticData> finalAccess = access;
+        return items.stream().flatMap(item -> UmaCostumeItem.sortedCosmeticDataList(finalAccess).map(
+                entry -> {
+                    var result = item.getDefaultInstance();
+                    result.getOrCreateTag().putString("cosmetic", entry.key().location().toString());
+                    return result;
+                }
+        )).filter(request::test).toArray(ItemStack[]::new);
     }
 
     @Override
