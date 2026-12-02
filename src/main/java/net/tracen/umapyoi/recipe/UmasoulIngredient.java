@@ -10,6 +10,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
@@ -25,6 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.item.UmaSoulItem;
 import net.tracen.umapyoi.recipe.preview.ClientGetHolderLookup;
+import net.tracen.umapyoi.recipe.preview.GenericGetHolderLookup;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 import net.tracen.umapyoi.utils.UmaSoulUtils;
 
@@ -65,19 +67,22 @@ public class UmasoulIngredient extends Ingredient {
 
     @Override
     public ItemStack[] getItems() {
+        HolderLookup<UmaData> access = null;
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            var access = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
-            if(access == null) return super.getItems();
-            ArrayList<ItemStack> result = new ArrayList<>();
-            for (var item: items) {
-                UmaSoulItem.sortedUmaDataList(access)
-                        .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
-                        .filter(this.request::test)
-                        .forEach(result::add);
-            }
-            return result.toArray(ItemStack[]::new);
+            access = ClientGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
         }
-        return super.getItems();
+        if (access == null) {
+            access = GenericGetHolderLookup.getHolderLookup(UmaData.REGISTRY_KEY);
+        }
+        if(access == null) return super.getItems();
+        ArrayList<ItemStack> result = new ArrayList<>();
+        for (var item: items) {
+            UmaSoulItem.sortedUmaDataList(access)
+                    .map(entry -> genData(item, entry.key().location().toString(), entry.value()))
+                    .filter(this.request::test)
+                    .forEach(result::add);
+        }
+        return result.toArray(ItemStack[]::new);
     }
 
     @Override
