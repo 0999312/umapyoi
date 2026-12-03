@@ -17,6 +17,7 @@ import net.tracen.umapyoi.item.ItemRegistry;
 import net.tracen.umapyoi.registry.UmaSkillRegistry;
 
 import java.util.*;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class UmaSkillLootFunction extends LootItemConditionalFunction {
@@ -43,9 +44,10 @@ public class UmaSkillLootFunction extends LootItemConditionalFunction {
 		try {
         RandomSource random = context.getRandom();
         List<ResourceLocation> list = this.skills
-                .orElseGet(() -> UmaSkillRegistry.REGISTRY.get().getKeys())
+                .orElseGet(() -> UmaSkillRegistry.GLOBAL.keySet(context.getLevel().registryAccess()))
 				.stream()
-                .filter(e -> UmaSkillRegistry.REGISTRY.get().getValue(e).getSkillLevel() == level)
+				.filter(k -> UmaSkillRegistry.GLOBAL.containsKey(context.getLevel().registryAccess(), k)) // to here
+                .filter(e -> UmaSkillRegistry.GLOBAL.get(context.getLevel().registryAccess(), e).getSkillLevel() == level)
                 .toList();
         Optional<ResourceLocation> optional = Util.getRandomSafe(list, random);
         if (optional.isEmpty()) {
@@ -71,7 +73,7 @@ public class UmaSkillLootFunction extends LootItemConditionalFunction {
 				ArrayList<String> stringOfArray = new ArrayList<>();
 				array.forEach(e -> stringOfArray.add(e.getAsString()));
 				skillSet = Optional.of(stringOfArray.stream().map(ResourceLocation::tryParse)
-						.filter(UmaSkillRegistry.REGISTRY.get()::containsKey).collect(Collectors.toSet()));
+						.collect(Collectors.toSet())); // post validation
 			}
 			int level = pObject.get("level").getAsInt();
 			return new UmaSkillLootFunction(Arrays.asList(pConditions), skillSet, level);

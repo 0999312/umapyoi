@@ -17,7 +17,7 @@ plugins {
 // Mixin
 apply plugin: 'org.spongepowered.mixin'
 
-version = '1.12.72-1.20.1'
+version = '1.13.1-1.20.1'
 group = 'net.tracen' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'umapyoi'
 
@@ -245,7 +245,100 @@ publisher {
     // For example: markdown.md, or "This is my changelog"
     // Or: https://raw.githubusercontent.com/hypherionmc/changelogs/changelog.md
     // Or https://gist.githubusercontent.com/hypherionmc/92f825d3c9337964cc77c9c8c9bf65e6/raw/ceeaaee5b98c688a23398864fe480b84796a1651/test_gist.md
-    setChangelog("Changelog WIP, Standby")
+    setChangelog("""Change log:
+- Added the following models:
+  - Chronogenesis
+  - Tosen Jordan
+  - Gran Alegria
+  - Tsurumaru Tsuyoshi
+  - Daring Tact
+  - Mejiro Dober
+  - Forever Young
+  - Winning Ticket
+  - Loves Only You
+  - [Reines Plätschern] Eishin Flash
+  - [Snatchin' Hearts ♡] Fusaichi Pandora
+  - Ikuno Dictus
+  - [Whimsical Orange of the Shore] Seiun Sky
+  - Phalaenopsis
+  - Victoire Pisa
+- Added the following Costume:
+  - Meni shuki♡rush-shu (pink/black)
+- Recipe Fix
+  - Costume recipe that requires a white T-Shirt will not accept other costume from now on.
+  - (1.21 Only) Added the recipe for Naginata, Baseball Bat (as same as 1.20.1)
+  - (1.21 Only) Change the recipe for Transfer Register Lectern (to 1.20.1)
+- New Loot Conditions:
+  - `umapyoi:health`: is THIS having a health that is (operation) than specify value
+  - `umapyoi:uma_property`: is THIS wearing a Uma Soul that is having a specific property that is (operation) than specify value
+- New Features
+  - Supports creating skills from datapack (as described as JSON). Guides are not attached to this change log.
+  - Supports registration of new skills action for databased skills.
+- Recipe System Change
+  - Created an custom ingredient `umapyoi:support_card`, which matches support card that are in given condition
+  - Created an custom ingredient `umapyoi:cosmetic`, which matches costume items that are in given condition
+  - Created an custom ingredient `umapyoi:factor`, which matches all uma factors
+  - All custom ingredient (including blank uma soul ingredient) now iterate through all possible matches in `getItems()` for JEI
+  - Created custom builder for Costume Recipe, which allows data generation.
+- JEI Compatibility Change
+  - The following itemstack sub-types are registered, which are considered different and will be listed
+    - Uma Soul / Blank Uma Soul
+    - Uma Factor
+    - Support Card
+    - Race Ticket
+    - Uma Costume
+    - Factor Shard
+    - Skill Book
+  - The crafting ingredient involving blank uma soul now properly shown (due to correct implementation by `getItems()` )
+- Other Fixes:
+  - Fix 1.20.1 will crash on dedicated server due to SBW compatibility module.
+
+更新日志:
+- 添加下列模型:
+  - 创世驹
+  - 东瀛佐敦
+  - 放声欢呼
+  - 鹤丸钢志
+  - 谋勇兼备
+  - 目白多伯
+  - 青春永驻
+  - 胜利奖券
+  - 唯独爱你
+  - [Reines Plätschern] 荣进闪耀
+  - [Snatchin' Hearts ♡] 房一潘多拉
+  - 生野迪杜斯
+  - [海滨反复无常的橘色] 青云天空
+  - 蝴蝶兰
+  - 比萨胜驹
+- 添加下列服装:
+  - 超级稀饭♡全力冲击！ (粉/黑)
+- 合成表修复
+  - 要求白色T-Shirt的合成配方将不再接受其他服装
+  - (仅1.21) 添加薙刀 棒球棍的合成配方 (和1.20.1一致)
+  - (仅1.21) 更改移籍登记台的合成配方 (和1.20.1一致)
+- 新的战利品物品条件:
+  - `umapyoi:health`: 生物THIS的生命值对比给定数值(比较符)吗?
+  - `umapyoi:uma_property`: 生物THIS穿戴的马娘之魂的给定属性的值对比给定数值(比较符)吗?
+  - 允许从数据包添加新技能（以JSON形式）(本更新日志不附上说明)
+  - 允许注册新数据包技能基本动作
+- 合成系统更改
+  - 添加原材料 `umapyoi:support_card`, 匹配给定的支援卡条件
+  - 添加原材料 `umapyoi:cosmetic`, 匹配给定的服装条件
+  - 添加原材料 `umapyoi:factor`, 匹配所有马娘的意志
+  - 所有原材料 (包括褪色马娘之魂) 现在会在`getItems()`内返回所有合法物品，以供JEI查询
+  - 添加了服装合成表的Builder, 允许其透过数据生成阶段生成
+- JEI兼容性更改
+  - 添加了下列物品的子类型处理器（使其被视为不同物品）
+    - 马娘之魂/褪色马娘之魂
+    - 马娘的意志
+    - 支援卡
+    - 比赛券
+    - 服装
+    - 因子碎片
+    - 技能书
+  - 在含有褪色马娘之魂的合成配方中马娘之魂被显示为默认褪色马娘之魂的问题被修复
+- 其他修复:
+  - 修复了1.20.1中，当服务器端在装有卓越前线和马儿蹦跳时因兼容模块实现不当崩溃的问题""")
 
     // Required for Modrinth/GitHub
     setVersion("${project.version}")

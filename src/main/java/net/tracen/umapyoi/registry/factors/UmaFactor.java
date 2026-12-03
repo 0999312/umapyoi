@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -44,6 +45,10 @@ public class UmaFactor{
         this.type = type;
     }
 
+    public void applyFactor(ItemStack soul, UmaFactorStack stack, HolderLookup.Provider lookup) {
+        applyFactor(soul, stack);
+    }
+
     public void applyFactor(ItemStack soul, UmaFactorStack stack) {
 
     }
@@ -58,6 +63,10 @@ public class UmaFactor{
 
     public Component getDescription() {
         return Component.translatable(this.getDescriptionId());
+    }
+
+    public Component getDescription(UmaFactorStack stack, HolderLookup.Provider lookup) {
+        return this.getDescription(stack);
     }
 
     public Component getDescription(UmaFactorStack stack) {
@@ -86,7 +95,7 @@ public class UmaFactor{
 		return this.getFactorType().getMaxLevel();
 	}
 	
-	public Component getDescriptionDetail(UmaFactorStack stack) {
+	public Component getDescriptionDetail(UmaFactorStack stack, HolderLookup.Provider lookup) {
         return Component.translatable(this.getDetailDescriptionId());
     }
 

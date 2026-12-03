@@ -1,0 +1,25 @@
+{
+  "type": "umapyoi:shapeless_costume",
+  "category": "misc",
+  "cosmetic": "umapyoi:meni_shuki_rush_sshu_black",
+  "ingredients": [
+    {
+      "type": "umapyoi:cosmetic",
+      "item": "umapyoi:uma_costume",
+      "request": {
+        "allows": [
+          "umapyoi:common_costume"
+        ]
+      }
+    },
+    {
+      "tag": "forge:dyes/gray"
+    },
+    {
+      "item": "umapyoi:jewel"
+    }
+  ],
+  "result": {
+    "item": "umapyoi:uma_costume"
+  }
+}

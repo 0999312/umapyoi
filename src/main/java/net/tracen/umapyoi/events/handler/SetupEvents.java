@@ -9,11 +9,15 @@ import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 import net.tracen.umapyoi.Umapyoi;
+import net.tracen.umapyoi.recipe.CostumeIngredient;
+import net.tracen.umapyoi.recipe.FactorIngredient;
+import net.tracen.umapyoi.recipe.SupportCardIngredient;
 import net.tracen.umapyoi.recipe.UmasoulIngredient;
 import net.tracen.umapyoi.registry.cosmetics.CosmeticData;
 import net.tracen.umapyoi.registry.races.field.RaceField;
 import net.tracen.umapyoi.registry.races.Race;
 import net.tracen.umapyoi.registry.races.tags.RaceTag;
+import net.tracen.umapyoi.registry.skills.DataUmaSkill;
 import net.tracen.umapyoi.registry.training.card.SupportCard;
 import net.tracen.umapyoi.registry.umadata.UmaData;
 
@@ -28,11 +32,21 @@ public class SetupEvents {
         event.dataPackRegistry(Race.REGISTRY_KEY, Race.CODEC, Race.CODEC);
         event.dataPackRegistry(RaceField.REGISTRY_KEY, RaceField.CODEC, RaceField.CODEC);
         event.dataPackRegistry(RaceTag.REGISTRY_KEY, RaceTag.CODEC, RaceTag.CODEC);
+        event.dataPackRegistry(DataUmaSkill.REGISTRY_KEY, DataUmaSkill.CODEC, DataUmaSkill.CODEC);
     }
 
     @SubscribeEvent
     public static void registerSerializers(RegisterEvent event) {
         event.register(ForgeRegistries.Keys.RECIPE_SERIALIZERS, helper -> CraftingHelper
                 .register(new ResourceLocation(Umapyoi.MODID, "umasoul"), UmasoulIngredient.Serializer.INSTANCE));
+
+        event.register(ForgeRegistries.Keys.RECIPE_SERIALIZERS, helper -> CraftingHelper
+                .register(new ResourceLocation(Umapyoi.MODID, "support_card"), SupportCardIngredient.Serializer.INSTANCE));
+
+        event.register(ForgeRegistries.Keys.RECIPE_SERIALIZERS, helper -> CraftingHelper
+                .register(new ResourceLocation(Umapyoi.MODID, "factor"), FactorIngredient.Serializer.INSTANCE));
+
+        event.register(ForgeRegistries.Keys.RECIPE_SERIALIZERS, helper -> CraftingHelper
+                .register(new ResourceLocation(Umapyoi.MODID, "cosmetic"), CostumeIngredient.Serializer.INSTANCE));
     }
 }

@@ -1,4 +1,8 @@
 {
+  "allow_status": [
+    "retired",
+    "trained"
+  ],
   "field": "umapyoi:chukyo",
   "id": "umapyoi:takamatsunomiya_kinen",
   "length": 1200,

@@ -5,6 +5,8 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -28,9 +30,10 @@ public class SkillBookItem extends Item {
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, worldIn, tooltip, flagIn);
-        tooltip.add(this.getSkill(stack).getDescription().copy().withStyle(ChatFormatting.GRAY));
+        var lookup = Minecraft.getInstance().getConnection().registryAccess();
+        tooltip.add(this.getSkill(stack, lookup).getDescription(lookup).copy().withStyle(ChatFormatting.GRAY));
         if(flagIn.isAdvanced() || UmapyoiConfig.DISPLAY_DETAIL.get()) {
-        	tooltip.add(this.getSkill(stack).getDescriptionDetail().copy().withStyle(ChatFormatting.DARK_GRAY));
+        	tooltip.add(this.getSkill(stack, lookup).getDescriptionDetail(lookup).copy().withStyle(ChatFormatting.DARK_GRAY));
         }
     }
     
@@ -42,13 +45,13 @@ public class SkillBookItem extends Item {
     	return skillID.getNamespace();
     }
     
-    public UmaSkill getSkill(ItemStack stack) {
+    public UmaSkill getSkill(ItemStack stack, HolderLookup.Provider provider) {
         ResourceLocation skillID = Optional
                 .ofNullable(ResourceLocation.tryParse(stack.getOrCreateTag().getString("skill")))
                 .orElse(UmaSkillRegistry.BASIC_PACE.getId());
-        if(!UmaSkillRegistry.REGISTRY.get().containsKey(skillID))
+        if(!UmaSkillRegistry.GLOBAL.containsKey(provider, skillID))
         	skillID = UmaSkillRegistry.BASIC_PACE.getId();
-        return UmaSkillRegistry.REGISTRY.get().getValue(skillID);
+        return UmaSkillRegistry.GLOBAL.get(provider, skillID);
     }
 
 }

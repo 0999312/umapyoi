@@ -8,19 +8,11 @@ import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegistryBuilder;
 import net.minecraftforge.registries.RegistryObject;
 import net.tracen.umapyoi.Umapyoi;
-import net.tracen.umapyoi.registry.skills.DivineSpeedSkill;
-import net.tracen.umapyoi.registry.skills.HealSkill;
-import net.tracen.umapyoi.registry.skills.LastLegSkill;
-import net.tracen.umapyoi.registry.skills.LowHealthBuffSkill;
-import net.tracen.umapyoi.registry.skills.LowHealthHealSkill;
-import net.tracen.umapyoi.registry.skills.NutritionalSupplementsSkill;
-import net.tracen.umapyoi.registry.skills.SereneSkill;
-import net.tracen.umapyoi.registry.skills.SkillType;
-import net.tracen.umapyoi.registry.skills.SpeedSkill;
-import net.tracen.umapyoi.registry.skills.SteelWillSkill;
-import net.tracen.umapyoi.registry.skills.TetherSkill;
-import net.tracen.umapyoi.registry.skills.TopUmamusumeSkill;
-import net.tracen.umapyoi.registry.skills.UmaSkill;
+import net.tracen.umapyoi.registry.custom.DatapackProvider;
+import net.tracen.umapyoi.registry.custom.DefaultProvider;
+import net.tracen.umapyoi.registry.custom.DeferredProvider;
+import net.tracen.umapyoi.registry.custom.MapLikeCustomRegistry;
+import net.tracen.umapyoi.registry.skills.*;
 import net.tracen.umapyoi.registry.skills.passive.PassiveSkill;
 
 public class UmaSkillRegistry {
@@ -97,4 +89,6 @@ public class UmaSkillRegistry {
             () -> new TetherSkill(new UmaSkill.Builder().level(1).upperSkill(new ResourceLocation(Umapyoi.MODID, "dominator")).type(SkillType.HINDER).actionPoint(400).requiredWisdom(2)));
     public static final RegistryObject<UmaSkill> DOMINATOR = SKILLS.register("dominator",
             () -> new TetherSkill(new UmaSkill.Builder().level(2).type(SkillType.HINDER).actionPoint(900).requiredWisdom(4)));
+
+    public static final MapLikeCustomRegistry<ResourceLocation, UmaSkill> GLOBAL = new MapLikeCustomRegistry<>(new DeferredProvider<>(REGISTRY), new DatapackProvider<>(DataUmaSkill.REGISTRY_KEY), new DefaultProvider<>(() -> new ResourceLocation(Umapyoi.MODID, "basic_pace"), BASIC_PACE));
 }

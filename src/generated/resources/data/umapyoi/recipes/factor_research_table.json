@@ -6,6 +6,7 @@
       "item": "minecraft:book"
     },
     "F": {
+      "type": "umapyoi:factor",
       "item": "umapyoi:uma_factor_item"
     },
     "J": {
